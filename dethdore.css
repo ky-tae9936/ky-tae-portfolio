@@ -164,3 +164,8 @@
 .dd-tier:not(.human)>small{color:#339acb}
 .dd-tier:not(.human) .dd-kit div{background:#f3f7fa;border:1px solid rgba(11,20,34,.1);color:#536b7e}
 .dd-tier:not(.human) .dd-kit strong{color:#0b1422}
+
+.dd-video img.dd-cover{width:100%;height:100%;object-fit:cover;display:block;border:0;border-radius:0}
+.dd-mf.dd-mf-3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:760px){.dd-mf.dd-mf-3{grid-template-columns:1fr}}
+.dd-block>.dd-mf{margin-left:0}

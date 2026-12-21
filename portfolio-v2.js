@@ -4,7 +4,7 @@ const portfolioSlides = [
   { type: 'PERSONAL PORTFOLIO · 02', title: '보스 몬스터 전투 기획 ↗', detail: '로스트아크 · 패턴과 대응 설계 · PDF 기획서', href: 'personal.html#boss' },
   { type: 'PERSONAL PORTFOLIO · 03', title: '일반 몬스터 AI 기획 ↗', detail: '로스트아크 · 상태 전환과 행동 규칙 · PDF 기획서', href: 'personal.html#monster' },
   { type: 'AI PRACTICE', title: '플레이어 공격 콤보 테스트 ↗', detail: '공격 입력과 애니메이션 연결 · AI 활용', href: 'ai.html#combo' },
-  { type: 'AI GAME MAKER · 2026', title: 'Riftbloom ↗', detail: 'Godot 4.7 · 원소 마법 액션 · AI 활용 개발', href: 'ai.html#dethdore' }
+  { type: 'AI GAME MAKER · 2026', title: '마녀 슈터 ↗', detail: 'Godot 4.7 · 5대5 봇 대전 슈터 · AI 활용 개발', href: 'ai.html#witch' }
 ];
 
 const hero = document.querySelector('.hero');
