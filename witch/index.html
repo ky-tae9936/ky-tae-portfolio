@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0a14">
+<meta name="description" content="김경태 · 마녀 슈터 게임 기획 포트폴리오 — 시스템 기획과 AI 팀 운영 과정">
+<title>마녀 슈터 | 김경태 게임 기획 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0a14;--bg2:#120f1c;--panel:#17131f;--line:rgba(176,150,255,.16);--line2:rgba(176,150,255,.3);--text:#ebe6f6;--muted:#a39cb8;--dim:#7d7692;--violet:#b49bff;--gold:#d9b46e;--red:#e4574e;--purple:#9b72e0;--ok:#7fd3a8}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(12,10,20,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
+.nav .brand{font-family:Cinzel,serif;font-weight:700;letter-spacing:.08em;text-decoration:none;white-space:nowrap}
+.nav .brand small{color:var(--dim);font:500 12px "Noto Sans KR";letter-spacing:0;margin-left:8px}
+.nav ul{display:flex;gap:16px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
+.nav ul a{text-decoration:none;font-size:14px;color:var(--muted);white-space:nowrap;padding:6px 2px;border-bottom:2px solid transparent}
+.nav ul a.on,.nav ul a:hover{color:var(--text);border-color:var(--violet)}
+/* hero */
+.hero{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.05)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,20,.15) 0%,rgba(12,10,20,.55) 55%,#0c0a14 100%),linear-gradient(90deg,rgba(12,10,20,.85),rgba(12,10,20,0) 65%)}
+.hero .wrap{position:relative;z-index:1;padding:0 0 72px}
+.eyebrow{font:700 12px/1 "Noto Sans KR";letter-spacing:.18em;color:var(--violet);text-transform:uppercase;margin:0 0 14px}
+.hero h1{font:700 clamp(44px,7vw,88px)/1.02 Cinzel,serif;margin:0;letter-spacing:.02em}
+.hero h1 span{display:block;font:800 clamp(20px,2.4vw,28px)/1.4 "Noto Sans KR";letter-spacing:0;margin-top:14px;color:var(--text)}
+.hero p.sub{max-width:620px;color:#cfc8e2;margin:18px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;border:1px solid var(--line2);background:rgba(23,19,31,.7);text-decoration:none;font-weight:700;font-size:15px;color:var(--text)}
+.btn.primary{background:linear-gradient(180deg,#8f6cf0,#6b48cf);border-color:#a88bff}
+.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+.btn .tag{font:500 11px "Noto Sans KR";padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.12)}
+/* sections */
+section{padding:96px 0;border-bottom:1px solid var(--line)}
+section:nth-of-type(even){background:var(--bg2)}
+.sec-head{display:grid;grid-template-columns:90px 1fr;gap:8px 24px;margin-bottom:40px}
+.sec-head .num{font:700 44px/1 Cinzel,serif;color:var(--violet);opacity:.7}
+.sec-head h2{margin:0;font-size:clamp(28px,3.4vw,40px);line-height:1.25;font-weight:800}
+.sec-head .lead{grid-column:2;margin:6px 0 0;color:#cfc8e2;font-size:18px;max-width:820px}
+h3{font-size:20px;margin:40px 0 14px;font-weight:800}
+h3 .en{font:600 12px Cinzel,serif;color:var(--violet);letter-spacing:.14em;margin-right:10px}
+.muted{color:var(--muted)}
+.two{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:start}
+.two.rev{grid-template-columns:1fr 1.05fr}
+/* rule list : 제목 : 설명 */
+.rules{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rules li{padding:14px 0;border-bottom:1px solid var(--line)}
+.rules b{color:#fff}
+.rules b:after{content:" :";color:var(--dim);font-weight:400}
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+.tbl th,.tbl td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl thead th{color:var(--violet);font-size:13px;font-weight:700;border-bottom:1px solid var(--line2)}
+.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tblwrap{overflow-x:auto}
+/* decisions */
+.dec{list-style:none;margin:0;padding:0;counter-reset:d}
+.dec li{position:relative;padding:18px 0 18px 54px;border-bottom:1px solid var(--line);counter-increment:d}
+.dec li:before{content:counter(d,decimal-leading-zero);position:absolute;left:0;top:18px;font:700 18px Cinzel,serif;color:var(--gold)}
+.dec .t{font-weight:800;color:#fff;display:block;margin-bottom:4px}
+.dec .flow{display:block;color:#d8d1ea}
+.dec .flow s{color:var(--dim)}
+.dec .why{display:block;color:var(--muted);font-size:15px;margin-top:4px}
+/* figures */
+figure{margin:0}
+figure img{width:100%;border-radius:10px;border:1px solid var(--line);background:#000;cursor:zoom-in}
+figcaption{font-size:13px;color:var(--dim);margin-top:8px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.gal.g2{grid-template-columns:repeat(2,1fr)}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin-top:24px}
+.pair .arr{color:var(--violet);font-size:26px}
+/* overview */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.facts div{padding:22px 20px;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts dt{font-size:13px;color:var(--dim)}
+.facts dd{margin:4px 0 0;font-weight:800;font-size:20px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:40px;border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+.split>div{padding:28px 30px}
+.split>div+div{border-left:1px solid var(--line2);background:rgba(180,155,255,.04)}
+.split h4{margin:0 0 12px;font-size:15px;color:var(--gold);letter-spacing:.04em}
+.split ul{margin:0;padding-left:18px}
+.split li{margin:4px 0}
+.toc{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;border-top:1px solid var(--line)}
+.toc a{display:block;padding:18px 16px 18px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.toc a b{display:block;font-size:16px}
+.toc a span{font-size:13px;color:var(--muted)}
+.toc a i{font:700 13px Cinzel,serif;color:var(--violet);font-style:normal;margin-right:8px}
+/* ai steps */
+.steps{list-style:none;margin:0;padding:0;border-left:1px solid var(--line2);margin-left:14px}
+.steps>li{position:relative;padding:0 0 40px 40px}
+.steps>li:before{content:attr(data-n);position:absolute;left:-15px;top:0;width:30px;height:30px;border-radius:50%;background:#2a2140;border:1px solid var(--violet);display:grid;place-items:center;font:700 13px/30px Cinzel,serif;text-align:center;color:#fff}
+.steps h4{margin:0 0 6px;font-size:18px}
+.doc{background:#0a0812;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-top:14px;font:13px/1.7 ui-monospace,Consolas,"D2Coding",monospace;color:#cfc8e2;white-space:pre-wrap;overflow-x:auto}
+.doc b{display:block;font:700 12px "Noto Sans KR";color:var(--violet);margin-bottom:6px}
+.docs2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.roles{display:grid;gap:10px;margin-top:30px}
+.role{border:1px solid var(--line2);border-radius:12px;padding:18px 22px;background:var(--panel)}
+.role.me{border-color:var(--gold);background:rgba(217,180,110,.06)}
+.role b{font-size:16px}
+.role small{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.1);margin-right:8px;vertical-align:2px}
+.role p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.down{text-align:center;color:var(--dim);font-size:13px}
+.bar{height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;min-width:120px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#7a58e0,#c3a6ff)}
+footer{padding:48px 0 80px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+/* lightbox */
+dialog.lb{border:0;padding:0;background:transparent;max-width:94vw;max-height:92vh}
+dialog.lb::backdrop{background:rgba(0,0,0,.85)}
+dialog.lb img{max-width:94vw;max-height:92vh;border-radius:8px}
+@media(max-width:900px){.two,.two.rev,.split,.docs2{grid-template-columns:1fr}.split>div+div{border-left:0;border-top:1px solid var(--line2)}.facts,.toc{grid-template-columns:1fr 1fr}.gal{grid-template-columns:1fr 1fr}.sec-head{grid-template-columns:1fr}.sec-head .lead{grid-column:1}.pair{grid-template-columns:1fr}.pair .arr{transform:rotate(90deg);justify-self:center}.nav .brand small{display:none}}
+@media(max-width:560px){.gal,.gal.g2,.facts,.toc{grid-template-columns:1fr}section{padding:72px 0}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="#top">WITCH SHOOTER<small>마녀 슈터</small></a>
+  <ul>
+    <li><a href="#overview">한눈에</a></li>
+    <li><a href="#combat">무기</a></li>
+    <li><a href="#inventory">인벤토리·장비</a></li>
+    <li><a href="#spell">마법</a></li>
+    <li><a href="#mode">점령 모드</a></li>
+    <li><a href="#bot">봇 AI</a></li>
+    <li><a href="#level">레벨</a></li>
+    <li><a href="#event">이벤트</a></li>
+    <li><a href="#ui">UI·연출</a></li>
+    <li><a href="#verify">검증</a></li>
+    <li><a href="#ai">AI 활용</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero" id="top">
+  <img src="cover.webp" alt="마녀의 집 로비에서 장비를 고르는 고양이 마녀">
+  <div class="wrap">
+    <p class="eyebrow">Game Design Portfolio · 김경태</p>
+    <h1>WITCH SHOOTER<span>마녀 슈터 · 3인칭 숄더뷰 5대5 점령전</span></h1>
+    <p class="sub">고양이 마녀들이 마력을 담은 총으로 싸웁니다. 시스템과 수치는 제가 정하고, AI 두 개를 하나의 팀으로 운영해 구현과 검증을 맡겼습니다.</p>
+    <div class="btns">
+      <a class="btn primary" href="#video" aria-disabled="true">▶ 플레이 영상 <span class="tag">준비 중</span></a>
+      <a class="btn" href="#download" aria-disabled="true">⬇ 빌드 다운로드 (Windows) <span class="tag">준비 중</span></a>
+      <a class="btn" href="../index.html">← 포트폴리오 메인</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- 00 한눈에 -->
+<section id="overview"><div class="wrap">
+  <div class="sec-head"><span class="num">00</span><h2>한눈에 보기</h2><p class="lead">숫자를 감으로 정하지 않았습니다. 엄폐물 높이와 맵 크기는 캐릭터 동작과 이동 시간에서 거꾸로 계산했고, 정한 규칙은 봇끼리 자동 대전을 돌려 데이터로 다시 확인했습니다.</p></div>
+  <dl class="facts">
+    <div><dt>장르</dt><dd>TPS 5대5 점령전</dd></div>
+    <div><dt>엔진</dt><dd>Godot 4.7 · GDScript</dd></div>
+    <div><dt>작업 지시 항목</dt><dd>40건+</dd></div>
+    <div><dt>봇 자동 대전 기록</dt><dd>40경기+</dd></div>
+  </dl>
+  <div class="split">
+    <div><h4>제가 한 일 · 기획</h4><ul>
+      <li>게임 규칙 · 시스템 구조 · 수치 기준 결정</li>
+      <li>AI 토론 결론 승인 · 반려, 다른 안 제시</li>
+      <li>지시서 검토 후 전달, 직접 플레이(F5) 검수</li>
+      <li>총 · 캐릭터 · 제단 3D 모델과 UI 시안 제작</li>
+      <li>AI 팀 구조와 작업 규칙 설계</li>
+    </ul></div>
+    <div><h4>AI가 한 일 · 구현과 검증</h4><ul>
+      <li>채팅 Claude : 기획을 지시서로 정리</li>
+      <li>Orca 리더(Claude Code) : 접수 · 배정 · 검수 · 커밋</li>
+      <li>Antigravity : 구현과 반론, 막히면 Claude가 교대</li>
+      <li>헤드리스 실행으로 에러 · 레벨 수치 확인</li>
+      <li>봇 자동 대전 도구 제작과 경기 기록 수집</li>
+    </ul></div>
+  </div>
+  <nav class="toc" aria-label="시스템 바로가기">
+    <a href="#combat"><b><i>01</i>무기 시스템</b><span>투사체 · 사격 3단계 · 무기 4종</span></a>
+    <a href="#inventory"><b><i>02</i>인벤토리 · 장비창</b><span>보유 칸 · 장착 순서 · 임시 장착</span></a>
+    <a href="#spell"><b><i>03</i>마법 시스템</b><span>점멸 · 힐 · 쉴드</span></a>
+    <a href="#mode"><b><i>04</i>점령 모드</b><span>의식 점령 · 점수 규칙</span></a>
+    <a href="#bot"><b><i>05</i>봇 AI</b><span>성격 3종 · 전술 행동</span></a>
+    <a href="#level"><b><i>06</i>레벨</b><span>규격 · 180도 대칭 · 고저차</span></a>
+    <a href="#event"><b><i>07</i>맵 이벤트</b><span>마법 폭격 · 만월 · 안개</span></a>
+    <a href="#ui"><b><i>08</i>UI · 연출</b><span>HUD 원칙 · 타격감 · 화면 흐름</span></a>
+  </nav>
+  <div id="video" style="margin-top:48px"><figure><img src="scope-hud.webp" alt="조준경 조준과 HUD가 보이는 경기 화면"><figcaption>플레이 영상은 준비 중입니다 · 경기 화면(조준경 조준, HUD)</figcaption></figure></div>
+</div></section>
+
+<!-- 01 무기 -->
+<section id="combat"><div class="wrap">
+  <div class="sec-head"><span class="num">01</span><h2>무기 시스템</h2><p class="lead">우클릭을 쓸 이유를 만드는 것이 핵심이었습니다. 같은 총이라도 허리 사격 · 우클릭 · 조준경이 각자 맡는 거리가 다르게 설계했습니다.</p></div>
+  <div class="two">
+    <ul class="rules">
+      <li><b>탄 판정</b>즉시 판정이 아니라 눈에 보이는 투사체. 카메라 중앙 광선(최대 200m)으로 목표를 잡고 총구에서 그 지점으로 발사</li>
+      <li><b>사격 3단계</b>허리 사격은 견제(퍼짐 1.6~3.6도), 우클릭을 누르고 있으면 근·중거리(퍼짐 0.3배 · 이동 70%), 우클릭 한 번이면 조준경으로 원거리(퍼짐 0.075배 · 이동 40%)</li>
+      <li><b>반동</b>카메라 반동과 총 킥백을 분리하고, 같은 보간으로 60fps와 144fps에서 크기가 같게</li>
+      <li><b>교체</b>주무기와 권총을 1 · 2 · 휠로 교체. 주무기 종류는 경기 시작과 부활 대기 때만 바꿀 수 있음</li>
+      <li><b>무기 아트</b>실제 총기 실루엣을 기준으로 나무 · 놋쇠 · 룬 장식을 입힌 3D 모델</li>
+    </ul>
+    <figure><img src="ads.webp" alt="조준경으로 조준한 화면"><figcaption>조준경 조준 · 원거리 담당</figcaption></figure>
+  </div>
+  <h3><span class="en">WEAPONS</span>무기 4종</h3>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>무기</th><th>역할</th><th>주요 수치 (2차 조정 후)</th></tr></thead>
+    <tbody>
+      <tr><td>소총</td><td>중거리 연사 · 기본 무기</td><td class="n">피해 15.5 · 연사 9.0/s · 장탄 30/120</td></tr>
+      <tr><td>샷건</td><td>근거리 제압</td><td class="n">펠릿 16.0 × 8 · 집탄 3.0° · 유효 사거리 7.5m</td></tr>
+      <tr><td>스나이퍼</td><td>원거리 한 발</td><td class="n">몸샷 100 · 재장전 1.95초 · 클릭 시 스코프</td></tr>
+      <tr><td>권총 (보조)</td><td>근거리 마무리 · 주무기 탄이 떨어졌을 때</td><td class="n">피해 15.0 · 연사 6.0/s · 반자동 12발</td></tr>
+    </tbody>
+  </table></div>
+  <h3><span class="en">DECISIONS</span>결정 기록</h3>
+  <ol class="dec">
+    <li><span class="t">조준 차별화 : 우클릭이 쓸모없던 문제</span><span class="flow"><s>허리 사격과 조준 사격의 차이가 거의 없음</s> → 허리 퍼짐을 키우고 조준에 줌 · 이동 감속 · 카메라 중앙 이동</span><span class="why">직접 플레이해 보니 우클릭을 누를 이유가 없었습니다. 거리별 역할이 갈려야 조준이 선택이 됩니다.</span></li>
+    <li><span class="t">스나이퍼 몸샷 95 → 100 : 쉴드와의 상성</span><span class="flow">쉴드가 없는 적은 한 발에 쓰러지고, 쉴드를 쓴 적은 살아남게</span><span class="why">무기와 마법 사이에 상성 구조를 만들었습니다.</span></li>
+    <li><span class="t">샷건 근거리 보강</span><span class="flow"><s>펠릿 13.5 · 집탄 3.6° · 6.5m</s> → 16.0 · 3.0° · 7.5m</span><span class="why">플레이 테스트에서 근거리 화력이 부족했습니다.</span></li>
+    <li><span class="t">소드오프 샷건 삭제</span><span class="flow"><s>보조무기 2종(권총 · 소드오프)</s> → 권총 1종</span></li>
+  </ol>
+  <div class="gal"><figure><img src="pistol.webp" alt="권총을 든 캐릭터"><figcaption>권총 · 보조무기</figcaption></figure><figure><img src="character.webp" alt="권총 대기 자세의 캐릭터 모델"><figcaption>캐릭터 · 권총 대기 자세 (망토 · 목 찢어짐 보정)</figcaption></figure><figure><img src="loadout.webp" alt="경기 시작 무기 선택 화면"><figcaption>경기 시작 · 주무기 선택</figcaption></figure></div>
+</div></section>
+
+<!-- 02 인벤토리 -->
+<section id="inventory"><div class="wrap">
+  <div class="sec-head"><span class="num">02</span><h2>인벤토리 · 장비창 시스템</h2><p class="lead">"보유한 것"과 "들고 나갈 것"을 나눴습니다. 오른쪽 인벤토리에서 고르고, 아래 장착 칸의 순서가 그대로 경기 시작 화면의 무기 카드 순서가 됩니다.</p></div>
+  <div class="two rev">
+    <figure><img src="equip-tooltip.webp" alt="장비창과 무기 수치 툴팁"><figcaption>장비창 · 무기에 마우스를 올리면 수치 그래프</figcaption></figure>
+    <ul class="rules">
+      <li><b>인벤토리</b>보유 무기 칸 16칸, 휠로 스크롤. 아직 얻지 못한 칸은 잠금으로 표시</li>
+      <li><b>탭</b>주무기 · 보조무기 · 마법 탭으로 나눔. 탭을 바꾸면 아래 장착 칸도 그 탭의 칸으로 바뀜</li>
+      <li><b>장착 칸</b>주무기 3칸. 칸을 누르고 무기를 고르면 장착, 이미 장착한 무기를 고르면 자리를 맞바꿈</li>
+      <li><b>형태 구분</b>무기는 사각 카드, 마법은 HUD와 같은 원형 슬롯 1칸으로 모양만 보고도 구분</li>
+      <li><b>임시 장착</b>바꾼 내용은 '장착 완료'를 눌러야 저장. 저장하지 않고 나가면 확인 팝업</li>
+      <li><b>수치 툴팁</b>피해량 · 연사력 · 안정성 · 장탄수를 막대그래프로 비교</li>
+      <li><b>미리보기</b>장착하면 받침대 위 캐릭터가 그 무기를 들고 자세를 바꿈</li>
+    </ul>
+  </div>
+  <h3><span class="en">MOCKUP → GAME</span>제가 만든 시안 → AI 구현</h3>
+  <div class="pair"><figure><img src="equip-mock.webp" alt="장비창 시안"><figcaption>장비창 시안 (대표 제작)</figcaption></figure><span class="arr">→</span><figure><img src="cover.webp" alt="게임에 구현된 장비창"><figcaption>게임 구현</figcaption></figure></div>
+  <h3><span class="en">DECISIONS</span>결정 기록</h3>
+  <ol class="dec">
+    <li><span class="t">주무기 · 보조무기 전환 방식</span><span class="flow"><s>두 줄로 나란히 배치</s> → 카드 양옆 화살표로 넘기기</span></li>
+    <li><span class="t">경기 무기 카드 = 장착 순서</span><span class="flow">로비에서 정한 순서가 경기 시작 화면에 그대로 이어짐</span></li>
+  </ol>
+</div></section>
+
+<!-- 03 마법 -->
+<section id="spell"><div class="wrap">
+  <div class="sec-head"><span class="num">03</span><h2>마법 시스템</h2><p class="lead">총이 중심이고 마법은 곁들이는 정도입니다. 전술 마법 3종 중 하나만 장착해 L-SHIFT로 씁니다.</p></div>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>마법</th><th>쿨타임</th><th>효과</th><th>연출 기준</th></tr></thead>
+    <tbody>
+      <tr><td>점멸</td><td class="n">5초</td><td>이동 방향으로 순간이동. 벽을 통과하거나 위로는 못 감</td><td>출발 · 도착 바닥 고리, 팀 색 + 흰 중심, 잔상 없음</td></tr>
+      <tr><td>힐</td><td class="n">12초</td><td>체력 총 +50 회복</td><td>캐릭터 외곽 연두빛 글로우 + '+' 입자</td></tr>
+      <tr><td>쉴드</td><td class="n">12초</td><td>피해 90 흡수</td><td>유리막 + 발밑 룬 마법진, 남은 내구도만큼 금이 감</td></tr>
+    </tbody>
+  </table></div>
+  <div class="gal"><figure><img src="heal.webp" alt="힐 이펙트"><figcaption>힐</figcaption></figure><figure><img src="shield.webp" alt="쉴드 이펙트"><figcaption>쉴드</figcaption></figure><figure><img src="shield-crack.webp" alt="쉴드가 깨지는 이펙트"><figcaption>쉴드 피격 · 금</figcaption></figure></div>
+  <h3><span class="en">DECISIONS</span>결정 기록</h3>
+  <ol class="dec">
+    <li><span class="t">이펙트는 실루엣을 가리지 않는다</span><span class="flow">모든 마법 이펙트는 캐릭터 윤곽 바깥이나 발밑에 둠</span><span class="why">대전 게임에서는 상대가 어디서 무엇을 하는지가 먼저 보여야 합니다.</span></li>
+    <li><span class="t">점멸 이펙트 색 : 주황 금지</span><span class="flow">팀 색 + 흰 중심으로 통일</span><span class="why">주황은 소총 탄창 크리스탈 색이라, 이펙트와 무기 정보가 섞이지 않게 했습니다.</span></li>
+    <li><span class="t">점멸 거리 4.5m → 6m</span><span class="flow">점멸 직후 0.25초는 사격 불가 · 잔상 없이 순간이동 느낌</span></li>
+    <li><span class="t">마법 구조 변경</span><span class="flow"><s>이동 마법(2단 점프 · 점멸)만 몸으로 쓰기</s> → 전술 마법 3종 중 1개 장착</span><span class="why">조작을 줄이려고 빨리 달리기를 없애고, 그 키(L-SHIFT)를 마법 하나로 통합했습니다.</span></li>
+  </ol>
+  <div class="pair"><figure><img src="blink-concept.webp" alt="점멸 이펙트 시안"><figcaption>점멸 이펙트 시안 (대표 제작)</figcaption></figure><span class="arr">→</span><figure><img src="spells.webp" alt="마법 장착 화면"><figcaption>마법 장착 화면 · 원형 슬롯</figcaption></figure></div>
+</div></section>
+
+<!-- 04 모드 -->
+<section id="mode"><div class="wrap">
+  <div class="sec-head"><span class="num">04</span><h2>점령 모드 · 제단 쟁탈전</h2><p class="lead">한 명이 의식을 하고 나머지가 지키도록, 점령을 "서 있기"가 아니라 "행동"으로 만들었습니다.</p></div>
+  <div class="two">
+    <ul class="rules">
+      <li><b>점령</b>제단 3m 안에서 F를 3초 누름. 이동 · 점프 · 사격 · 이탈하면 취소, 피격으로는 끊기지 않음. 점령 중에는 자동으로 앉음</li>
+      <li><b>다툼</b>두 팀이 동시에 있으면 점수와 진행이 멈추고 제단이 깜빡임</li>
+      <li><b>점수</b>킬 1점, 점령 중 3초마다 1점. 100점을 먼저 채우면 승리</li>
+      <li><b>시간</b>제한 5분. 끝나면 점수가 높은 팀 승리, 동점이면 그 순간 제단을 가진 팀 승리</li>
+      <li><b>제단</b>맵 중앙의 큰 크리스탈. 랜드마크이면서 서 있어도 몸이 가려지는 엄폐물</li>
+    </ul>
+    <div class="pair" style="margin:0"><figure><img src="altar-concept.webp" alt="제단 크리스탈 시안"><figcaption>제단 시안 → Tripo로 3D 모델</figcaption></figure><span class="arr">→</span><figure><img src="shield.webp" alt="게임 속 제단"><figcaption>게임 적용</figcaption></figure></div>
+  </div>
+  <h3><span class="en">DEBATE</span>AI 토론으로 거른 안</h3>
+  <ol class="dec">
+    <li><span class="t">반려 : 거점 안에 한 팀만 있으면 점수</span><span class="why">제단에 붙어 있어야만 점수가 나서, 주변 고지대를 지키는 플레이가 나오지 않습니다.</span></li>
+    <li><span class="t">반려 : 처치와 점령이 모두 상대 점수를 깎는 방식</span><span class="why">처치만으로도 이기면 싸움이 제단 밖으로 흩어지고, 봇 판단도 복잡해집니다. 싸움이 단조로워지면 다시 시험하기로 남겨 뒀습니다.</span></li>
+    <li><span class="t">채택 : 의식 점령 (제가 낸 안)</span><span class="flow">의식하는 1명과 엄호하는 나머지로 역할이 나뉘고, 의식 중 노출되는 위험이 생김</span><span class="why">피격으로 의식이 끊기면 다인원 대전에서는 점령 자체가 불가능해서 피격 예외를 뒀습니다.</span></li>
+    <li><span class="t">조작 단순화</span><span class="flow"><s>원 안에 들어가서 E 5초</s> → 3m 안에서 F 3초</span><span class="why">점령에 절차가 많으면 싸움보다 조작에 신경을 쓰게 됩니다.</span></li>
+  </ol>
+</div></section>
+
+<!-- 05 봇 -->
+<section id="bot"><div class="wrap">
+  <div class="sec-head"><span class="num">05</span><h2>봇 AI 시스템</h2><p class="lead">매번 같은 배치(중앙 · 엄호 · 우회 1명씩)로 움직이는 봇은 원하지 않았습니다. 성격과 상황에 따라 판단이 달라지게 했습니다.</p></div>
+  <h3><span class="en">PERSONALITY</span>성격 3종 · 팀 안 순번으로 배정</h3>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>성격</th><th>반응 속도</th><th>특징</th></tr></thead>
+    <tbody>
+      <tr><td>돌격형</td><td class="n">0.9배 (빠름)</td><td>늦게 물러나고 압박 · 추격 성향이 강함, 조준은 거침</td></tr>
+      <tr><td>균형형</td><td class="n">기본</td><td>기준이 되는 성격</td></tr>
+      <tr><td>신중형</td><td class="n">1.1배 (느림)</td><td>조준이 차분하고 일찍 물러남, 방어 성향과 기억 시간 1.3배</td></tr>
+    </tbody>
+  </table></div>
+  <h3><span class="en">BEHAVIOR</span>전술 행동</h3>
+  <ul class="rules">
+    <li><b>엄폐 내밀기</b>엄폐 근처에서는 앉아 숨었다가, 적 쪽 모서리로 몸을 기울여 내밀고 쏨</li>
+    <li><b>재장전 숨기</b>적이 보일 때 재장전을 시작하면 6m 안의 엄폐로 이동해 앉음. 안전할 때는 걸으며 탄이 60% 아래면 미리 재장전</li>
+    <li><b>소리 반응</b>총소리 방향을 보고 잠깐 멈춘 뒤, 적이 안 보이면 그쪽으로 약 4m 조심스럽게 이동</li>
+    <li><b>점멸 활용</b>후퇴 중 적이 14m 안이면 물러나는 방향으로 점멸, 샷건은 9~16m에서 적에게 점멸로 접근, 체력 낮은 적은 점멸로 추격</li>
+    <li><b>우회로 기억</b>최근에 쓴 길은 점수를 깎아 다른 길을 고르고, 90초가 지나면 기록 초기화</li>
+    <li><b>이벤트 대응</b>안개 때는 가까이 붙어 싸우고, 만월 때는 점멸을 더 공격적으로, 마법 폭격 때는 마법진을 피함</li>
+    <li><b>플레이어와 같은 조건</b>마법 3종 사용, 주무기 탄이 떨어지면 0.4초 만에 권총 전환, 소총은 20m 넘으면 조준 사격</li>
+  </ul>
+  <h3><span class="en">DECISIONS</span>결정 기록</h3>
+  <ol class="dec">
+    <li><span class="t">피격 판정이 기울인 몸을 따라감</span><span class="flow"><s>이동용 캡슐에 맞음</s> → 기울기를 따라가는 몸 판정</span><span class="why">몸을 기울여 내밀어도 판정이 그대로면, 보이는 몸을 쏴도 맞지 않습니다.</span></li>
+    <li><span class="t">근거리 명중률 기준 : 3~8m 허리 사격 약 40%</span><span class="flow">시뮬레이션 도구로 측정해 기준 안에 들게 조정</span></li>
+  </ol>
+</div></section>
+
+<!-- 06 레벨 -->
+<section id="level"><div class="wrap">
+  <div class="sec-head"><span class="num">06</span><h2>레벨 디자인</h2><p class="lead">레벨의 숫자는 캐릭터 동작과 시간에서 거꾸로 정했습니다. 엄폐 높이는 앉기 · 점프에서, 맵 크기는 "제단까지 10초"에서 나왔습니다.</p></div>
+  <div class="two">
+    <figure><img src="level-top.webp" alt="그레이박스 레벨 탑뷰"><figcaption>그레이박스 탑뷰 · 양끝 초록 = 스폰, 중앙 = 제단</figcaption></figure>
+    <figure><img src="level-graybox.webp" alt="격자 재질 그레이박스 레벨"><figcaption>격자 재질 그레이박스 · 1m / 5m / 10m 격자</figcaption></figure>
+  </div>
+  <h3><span class="en">SPEC</span>규격</h3>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>항목</th><th>수치</th><th>근거</th></tr></thead>
+    <tbody>
+      <tr><td>낮은 엄폐물</td><td class="n">1.0m</td><td>앉으면 모자까지 가려지고, 점프(약 1.0m)로 넘을 수 있음</td></tr>
+      <tr><td>높은 엄폐물</td><td class="n">2.0m</td><td>서 있어도 모자까지 가려짐</td></tr>
+      <tr><td>고지대</td><td class="n">3.0m</td><td>2단 점프(약 2m)로도 못 오르고 계단으로만 오름</td></tr>
+      <tr><td>캐릭터 키</td><td class="n">1.6m</td><td>모든 높이 기준의 출발점</td></tr>
+      <tr><td>맵 크기</td><td class="n">80 × 45m</td><td>스폰 → 제단 10초 × 이동 속도 6m/s로 계산</td></tr>
+      <tr><td>층 구성</td><td class="n">0 / +3 / +6 / +9m</td><td>층마다 올라가는 계단 2개 이상</td></tr>
+    </tbody>
+  </table></div>
+  <h3><span class="en">DECISIONS</span>결정 기록</h3>
+  <ol class="dec">
+    <li><span class="t">180도 회전 대칭</span><span class="flow"><s>좌우 반전 대칭</s> → 점대칭</span><span class="why">카메라가 오른쪽 어깨 뒤에 있어서, 좌우 반전 맵이면 모서리를 도는 방향에 따라 한 팀만 몸을 덜 내밀고 쏠 수 있습니다.</span></li>
+    <li><span class="t">맵 바깥은 낭떠러지</span><span class="flow"><s>보이지 않는 벽</s> → 떨어질 수 있는 낭떠러지</span><span class="why">떨어지지 않는 것은 플레이어 조작에 맡기고, 보이지 않는 벽으로 막히는 답답함을 없앴습니다.</span></li>
+    <li><span class="t">지붕은 못 올라가게, 건물 안에는 엄폐물</span><span class="flow">건물 안에 들어가도 시야가 불편하지 않게 테이블 · 기둥 배치</span></li>
+  </ol>
+  <h3><span class="en">VERIFIED</span>측정 결과</h3>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>검증 항목</th><th>결과</th></tr></thead>
+    <tbody>
+      <tr><td>스폰 → 제단 최단 경로 (네비메시)</td><td class="n">10.1 ~ 11.1초 (목표 10초)</td></tr>
+      <tr><td>두 팀 경로 차이</td><td class="n">0.30m</td></tr>
+      <tr><td>모든 스폰에서 제단 도달</td><td class="n">가능 (6곳 모두)</td></tr>
+      <tr><td>헤드리스 로드 에러</td><td class="n">0건</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<!-- 07 이벤트 -->
+<section id="event"><div class="wrap">
+  <div class="sec-head"><span class="num">07</span><h2>맵 이벤트</h2><p class="lead">경기 중간에 판을 흔드는 이벤트 3종입니다. 한 번에 하나씩, 두 팀에 똑같이 적용합니다.</p></div>
+  <ul class="rules">
+    <li><b>예고</b>시작 10초 전 "마녀의 저주가 시작됩니다"가 깜빡이며 카운트다운, 시작할 때 짧은 마녀 웃음소리</li>
+    <li><b>마법 폭격</b>후보 구역 중 하나에 경고 5초 → 8초 동안 0.5초마다 바닥에 마법진을 먼저 띄우고 불타는 운석이 떨어짐. 반경 3m 피해 60, 지붕 아래는 안전</li>
+    <li><b>만월</b>점멸 쿨타임 절반</li>
+    <li><b>안개</b>시야 거리 감소, 근접전 유도</li>
+    <li><b>배너</b>큰 글씨(이벤트 이름) + 작은 글씨(효과) 두 줄</li>
+  </ul>
+  <h3><span class="en">DECISIONS</span>결정 기록</h3>
+  <ol class="dec">
+    <li><span class="t">피할 수 있는 피해</span><span class="flow">떨어질 위치를 마법진으로 먼저 보여 줌</span></li>
+    <li><span class="t">이름은 세계관 안에서</span><span class="flow"><s>유성우 · 불꽃비 · 폭격</s> → 마법 폭격, 예고 문구는 "마녀의 저주"</span><span class="why">흔한 이름은 이 게임에 어울리지 않아 마녀 세계관에 맞춘 이름으로 정했습니다.</span></li>
+    <li><span class="t">밸런스 측정은 이벤트를 끈 상태로 먼저</span><span class="flow">이벤트 켜기 · 끄기 옵션 필수</span><span class="why">이벤트가 켜져 있으면 맵 자체의 문제인지 이벤트 때문인지 구분할 수 없습니다.</span></li>
+  </ol>
+</div></section>
+
+<!-- 08 UI -->
+<section id="ui"><div class="wrap">
+  <div class="sec-head"><span class="num">08</span><h2>UI · 연출</h2><p class="lead">고딕 다크 판타지 톤으로 통일하고, 정보는 내 화면에만 띄웠습니다. 틀과 파츠 그림은 제가 만들어 전달했습니다.</p></div>
+  <div class="two">
+    <ul class="rules">
+      <li><b>HUD 원칙</b>체력 · 탄약 · 쿨타임은 내 화면에만. 캐릭터 머리 위에는 띄우지 않음</li>
+      <li><b>색 규칙</b>HUD 기본은 흰색 하나로 관리. 저체력 경고만 빨강, 팀 색은 점수 막대 · 킬 피드 이름에만</li>
+      <li><b>타격감</b>히트마커(일반 흰색 · 머리 노랑 · 처치 빨강), 적중 불꽃 · 벽 돌가루, 처치 시 몸이 흩어지는 연출, 피격 방향 표시</li>
+      <li><b>저체력</b>30% 아래면 화면 모서리 빨강 맥동, 3초 이상 맞지 않으면 천천히 자연 회복</li>
+      <li><b>화면 흐름</b>이름 짓기 → 로비(마녀의 집) → 장비창 → 로딩 → 무기 선택 → 경기 → 결과</li>
+    </ul>
+    <figure><img src="hud-mock.webp" alt="HUD 시안"><figcaption>HUD 시안 (대표 제작) · 이 배치대로 구현</figcaption></figure>
+  </div>
+  <div class="gal"><figure><img src="scope-hud.webp" alt="게임 HUD"><figcaption>게임 HUD</figcaption></figure><figure><img src="result-mock.webp" alt="결과 화면 시안"><figcaption>결과 화면 시안</figcaption></figure><figure><img src="settings.webp" alt="설정 창"><figcaption>설정 창</figcaption></figure></div>
+</div></section>
+
+<!-- 09 검증 -->
+<section id="verify"><div class="wrap">
+  <div class="sec-head"><span class="num">09</span><h2>검증 · 밸런스</h2><p class="lead">사람이 직접 판단하기 어려운 것은 봇끼리 수십 판을 돌려 데이터로 봤습니다.</p></div>
+  <ul class="rules">
+    <li><b>자동 대전 도구</b>플레이어 없이 5대5 봇 대전을 배속으로 돌리고 경기 기록(CSV)을 남김. 성격별 킬 · 데스, 점멸 횟수, 층별 킬을 집계</li>
+    <li><b>헤드리스 검증</b>기능마다 검증 스크립트를 만들어 화면 없이 동작과 에러를 확인</li>
+  </ul>
+  <h3><span class="en">EXPERIMENT</span>고지대 높이 보너스 실험 (보너스별 3경기 평균)</h3>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>높이 보너스</th><th>고지대 킬 비율</th><th></th><th>평균 점령 횟수</th></tr></thead>
+    <tbody>
+      <tr><td class="n">0</td><td class="n">45.9%</td><td><div class="bar"><i style="width:45.9%"></i></div></td><td class="n">2.7회</td></tr>
+      <tr><td class="n">15</td><td class="n">78.3%</td><td><div class="bar"><i style="width:78.3%"></i></div></td><td class="n">1.0회</td></tr>
+      <tr><td class="n">30</td><td class="n">74.9%</td><td><div class="bar"><i style="width:74.9%"></i></div></td><td class="n">1.3회</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted">관찰 : 높이 보너스를 주면 고지대 킬 비율은 크게 오르지만 제단 점령 횟수는 줄어듭니다.</p>
+</div></section>
+
+<!-- 10 AI -->
+<section id="ai"><div class="wrap">
+  <div class="sec-head"><span class="num">10</span><h2>AI 활용 · AI 팀 운영</h2><p class="lead">AI 두 개(Claude · Antigravity)를 하나의 팀으로 묶고, 지시서 한 장으로 일이 흘러가게 설계했습니다. 저는 방향을 정하고 결과를 직접 플레이해 승인하거나 반려했습니다.</p></div>
+  <ol class="steps">
+    <li data-n="1"><h4>방향 결정 · AI 토론</h4><p class="muted">쟁점마다 한 AI가 제안하고 다른 AI가 반론해 결론을 냅니다. 제가 승인하거나 직접 다른 안을 냅니다. 토론 기록은 번호를 붙여 보관합니다.</p>
+<div class="doc"><b>토론 기록 · 001_제단_점령_방식.md</b>쟁점 : 거점의 점령 · 점수 방식
+제안 1 : 거점 안에 한 팀만 있으면 점수
+반론 : 거점에 붙어 있어야만 점수가 나서 고지대를 지키는 플레이가 안 나옴
+제안 3 : 점령을 의식(상호작용)으로 (대표 제안)
+결론 : 의식 점령 + 소유 중 점수 → 대표 승인</div></li>
+    <li data-n="2"><h4>지시서 · 채팅 Claude</h4><p class="muted">결정한 내용을 지시서 한 장(next.md)으로 정리합니다. 순위, 넣어 둔 파일, 완료 기준까지 적고, 제가 먼저 읽고 확인한 지시서만 전달합니다.</p>
+<div class="doc"><b>지시서 · next.md</b># 지시서 (2026-12-14)
+work_order : 33 "보조무기 시스템 + 장비 창 보조 칸 + 시작 화면 화살표"
+- 1순위부터 차례로. 순위마다 기준점 커밋 → 검수 → 병합 → report.md
+- 막히면 그 순위에서 멈추고 이유를 적는다
+- 대표가 직접 고치는 파일은 덮어쓰지 않기</div></li>
+    <li data-n="3"><h4>접수 · 배정 · Orca 리더 (Claude Code)</h4><p class="muted">감시 스크립트가 지시서 변경을 잡으면 리더가 "접수 : 시각"을 찍고 작업 순서대로 배정합니다. 결과는 git diff로 검수하고 커밋합니다. 제가 매번 메시지를 보내지 않아도 돌아가게 자동화했습니다.</p>
+<p class="muted"><b style="color:var(--gold)">문제 해결 :</b> 구현 AI를 Antigravity CLI로 바꾸자 감시가 멈췄습니다. 감시 스크립트가 원본 폴더를 보고 있던 것이 원인이라, Orca 작업 폴더를 보도록 바꿔 해결했습니다.</p></li>
+    <li data-n="4"><h4>구현 · 교대 · Antigravity ⇄ Claude</h4><p class="muted">구현은 Antigravity가 맡고, 한도 초과나 무응답이면 Claude가 교대합니다. 교대 사유는 작업 일지에 남깁니다. 규칙 : 스크립트 하나에 기능 하나 · 200줄 이하, 근거 없는 수치는 "제안 : 값"으로 표시.</p>
+<div class="docs2"><div class="doc"><b>작업 일지 · worklog.md</b>27 봇 행동 보완 : 기울이기 · 재장전 때 엄폐로 숨기 · 총소리 방향 이동
+담당 교대 : 안티그래비티 무응답, 대표 지시로 리더 구현
+헤드리스 확인 완료, F5 확인 대기</div><div class="doc"><b>승인 목록 · approvals.md</b>[승인 (대표 직접 결정)] 엄폐 높이
+낮음 1.0m : 앉으면 모자까지 가림 · 점프로 넘음
+높음 2.0m : 서도 모자까지 가림
+고지대 3.0m : 2단 점프로도 못 오름</div></div></li>
+    <li data-n="5"><h4>자동 검증 · 헤드리스 실행 + 봇 자동 대전</h4><p class="muted">기능마다 검증 스크립트를 만들어 화면 없이 확인하고, 레벨과 밸런스는 봇 자동 대전 기록으로 판단합니다.</p></li>
+    <li data-n="6"><h4>대표 검수</h4><p class="muted">직접 플레이(F5)로 확인하고 승인 · 반려합니다. 다시 1단계부터 반복합니다.</p></li>
+  </ol>
+  <h3><span class="en">ROLES</span>누가 무엇을 맡았나</h3>
+  <div class="roles">
+    <div class="role me"><b><small>사람</small>대표 (기획자 · 김경태)</b><p>방향 결정 · 수치 기준 · 지시서 확인 · 직접 플레이 검수 · 승인 · 반려 · Tripo와 이미지 생성으로 3D 모델과 UI 시안 제작</p></div>
+    <p class="down">↓ 확인한 지시서 &nbsp;&nbsp; ↑ 보고서 · 승인 대기</p>
+    <div class="role"><b><small>AI</small>채팅 Claude → Orca 리더 (Claude Code)</b><p>기획을 지시서로 정리 · 접수 · 배정 · git diff 검수 · 커밋 · 작업 일지 기록</p></div>
+    <p class="down">↓ 작업 배정 &nbsp;&nbsp; ↑ 보고서</p>
+    <div class="role"><b><small>AI</small>Antigravity (Gemini) ⇄ Claude</b><p>구현과 반론 · 한도 초과나 무응답이면 서로 교대 · 헤드리스 검증 · 봇 자동 대전</p></div>
+  </div>
+</div></section>
+
+<section id="download"><div class="wrap">
+  <div class="sec-head"><span class="num">11</span><h2>플레이해 보기</h2><p class="lead">Windows 빌드는 준비 중입니다.</p></div>
+  <div class="btns"><a class="btn primary" href="#download" aria-disabled="true">⬇ 빌드 다운로드 (Windows) <span class="tag">준비 중</span></a><a class="btn" href="../ai.html#witch">AI 활용 페이지에서 보기</a><a class="btn" href="../index.html">← 포트폴리오 메인</a></div>
+  <h3><span class="en">CONTROLS</span>조작</h3>
+  <div class="tblwrap"><table class="tbl"><tbody>
+    <tr><td>WASD · Space</td><td>이동 · 점프(공중에서 한 번 더 = 2단 점프)</td></tr>
+    <tr><td>좌클릭 · 우클릭</td><td>사격 · 우클릭 누르기 = 어깨 너머 조준, 우클릭 한 번 = 조준경</td></tr>
+    <tr><td>L-SHIFT</td><td>장착한 마법 (점멸 · 힐 · 쉴드)</td></tr>
+    <tr><td>F (3초)</td><td>제단 점령 의식</td></tr>
+    <tr><td>1 · 2 · 휠</td><td>주무기 · 권총 교체</td></tr>
+    <tr><td>R · Q / E</td><td>재장전 · 상체 기울이기</td></tr>
+  </tbody></table></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 김경태 · Game Design Portfolio</span><a href="../index.html#work">포트폴리오 작업 목록으로 ↑</a></div></footer>
+
+<script>
+document.querySelectorAll('figure img').forEach(img=>img.addEventListener('click',()=>{const d=document.createElement('dialog');d.className='lb';const b=new Image();b.src=img.src;b.alt=img.alt;d.append(b);d.addEventListener('click',()=>d.close());d.addEventListener('close',()=>d.remove());document.body.append(d);d.showModal()}));
+document.querySelectorAll('a[aria-disabled=true]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+const links=[...document.querySelectorAll('.nav ul a')];const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>s&&io.observe(s));
+</script>
+</body>
+</html>
