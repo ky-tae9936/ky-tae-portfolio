@@ -83,7 +83,7 @@ details.flow[open] summary:after{content:"접기 ▴"}
 .spread.on{opacity:1;visibility:visible}
 .book{perspective:2600px}
 .book.closed .spread{visibility:hidden;opacity:0}
-.cover{position:absolute;top:0;bottom:0;left:50%;width:50%;z-index:6;transform-style:preserve-3d;transform-origin:left center;transition:transform 1.8s cubic-bezier(.45,.05,.25,1);cursor:pointer}
+.cover{position:absolute;top:0;bottom:0;left:50%;width:50%;z-index:6;transform-style:preserve-3d;transform-origin:left center;transition:transform 1.8s cubic-bezier(.45,.05,.25,1),left .5s ease;cursor:pointer}
 .cover.open{transform:rotateY(-180deg)}
 .cover>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:0 8px 8px 0}
 .cv-front{background:radial-gradient(circle at 50% 40%,#5a2e6e,#2a1236 70%);box-shadow:0 0 0 10px #3b2818,0 0 0 12px #c29a52,0 30px 60px rgba(0,0,0,.6);display:grid;place-items:center}
@@ -94,9 +94,9 @@ details.flow[open] summary:after{content:"접기 ▴"}
 .cv-o{color:#c9a25a;font-size:22px;margin:8px 0}
 .cv-hint{font-size:13px;color:#b9a3c9;animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.35}}
-.cv-back{transform:rotateY(180deg);background:linear-gradient(90deg,#2a1236,#3d1d4d);border-radius:8px 0 0 8px!important}
+.cv-back{transform:rotateY(180deg);background:linear-gradient(270deg,#d9c79f,#f3e8cf 12%,#e6d6b2);border-radius:6px 0 0 6px!important;overflow:hidden;color:#2b1f14}.cv-back>.pg{height:100%}
 .book.closed .cover{left:25%}
-.book.opening .cover{left:50%}
+.cover.gone{visibility:hidden}
 @media(max-width:900px){.cover{display:none}.book.closed .spread.on{visibility:visible;opacity:1}}
 .combo{margin-top:34px}.combo h3{margin-bottom:12px}.cb-in{display:grid;grid-template-columns:1fr 34px 1.9fr;gap:14px;align-items:center}
 .cparts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cparts figure{background:radial-gradient(circle at 50% 40%,#3a3a42,#1d1b22);border:1px solid var(--line2);border-radius:8px;padding:10px;margin:0;display:flex;flex-direction:column;justify-content:center}
@@ -221,7 +221,7 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
     <div><h4>기획 · 김경태</h4><ul><li>레벨 구조와 규격, 전투 규칙과 수치 기준 결정</li><li>AI 토론 결론 승인 · 반려, 대안 제시</li><li>지시서 검토 후 전달, 직접 플레이로 검수</li><li>Tripo로 무기 · 캐릭터 · 제단 3D 모델 생성</li></ul></div>
     <div><h4>구현 · 검증 · AI 팀</h4><ul><li>Claude : 기획 정리, 지시서 작성, UI 시안 프롬프트 작성</li><li>Gemini : 프롬프트로 UI 시안 이미지 생성</li><li>Orca 리더(Claude Code) : 작업 배정 · 검수 · 커밋</li><li>Antigravity · Claude : 구현, 헤드리스 검증, 봇 자동 대전</li></ul></div>
   </div>
-  <div id="video" style="margin-top:44px"><figure><img src="match.webp" alt="팀원과 함께 스폰에서 출발하는 경기 화면"><figcaption>플레이 영상은 준비 중입니다 · 경기 시작 직전 스폰 지점</figcaption></figure></div>
+  <div id="video" style="margin-top:44px"><figure><img src="hero.webp" alt="제단 앞 경기 화면"><figcaption>플레이 영상은 준비 중입니다 · 제단 앞 경기 화면</figcaption></figure></div>
 </div></section>
 
 <section class="chapter" id="manual"><div class="wrap">
@@ -461,7 +461,7 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
 
 <section class="chapter" id="ui"><div class="wrap">
   <div class="ch-head"><span class="no">CHAPTER VII</span><h2>UI · HUD</h2><div class="orn"></div><p>고딕 판타지 톤으로 틀 · 버튼 · 카드 · 아이콘을 통일했습니다. 화면마다 어떤 파츠가 모여 완성 화면이 되었는지 나란히 놓았습니다.</p></div>
-  <div class="combo"><h3>경기 중 HUD</h3><div class="cb-in"><div class="cparts"><figure><img src="ui-score.webp" alt="점수판"><figcaption>점수판</figcaption></figure><figure><img src="ui-portrait.webp" alt="캐릭터 아이콘 · 마름모 틀"><figcaption>캐릭터 아이콘 · 마름모 틀</figcaption></figure><figure><img src="ui-hp.webp" alt="체력바"><figcaption>체력바</figcaption></figure><figure><img src="ui-skillframe.webp" alt="마법 슬롯"><figcaption>마법 슬롯</figcaption></figure><figure><img src="ui-ammo.webp" alt="무기 · 탄약 패널"><figcaption>무기 · 탄약 패널</figcaption></figure><figure><img src="ui-countdown.webp" alt="이벤트 배너 문장"><figcaption>이벤트 배너 문장</figcaption></figure></div><div class="carrow">→</div><figure class="fin"><img src="ui-main.webp" alt="경기 중 HUD"><figcaption>완성 · 경기 중 화면 (마녀의 저주 카운트다운이 뜬 상태)</figcaption></figure></div></div>
+  <div class="combo"><h3>경기 중 HUD</h3><div class="cb-in"><div class="cparts"><figure><img src="ui-score.webp" alt="점수판"><figcaption>점수판</figcaption></figure><figure><img src="ui-portrait.webp" alt="캐릭터 아이콘 · 마름모 틀"><figcaption>캐릭터 아이콘 · 마름모 틀</figcaption></figure><figure><img src="ui-hp.webp" alt="체력바"><figcaption>체력바</figcaption></figure><figure><img src="ui-skillframe.webp" alt="마법 슬롯"><figcaption>마법 슬롯</figcaption></figure><figure><img src="ui-ammo.webp" alt="무기 · 탄약 패널"><figcaption>무기 · 탄약 패널</figcaption></figure><figure><img src="ui-countdown.webp" alt="이벤트 배너 문장"><figcaption>이벤트 배너 문장</figcaption></figure></div><div class="carrow">→</div><figure class="fin"><img src="hero.webp" alt="경기 중 HUD"><figcaption>완성 · 경기 중 화면</figcaption></figure></div></div>
 <div class="combo"><h3>장비 창</h3><div class="cb-in"><div class="cparts"><figure><div class="icons"><img src="ui-card.webp" alt="기본"><img src="ui-card-sel.webp" alt="선택"><img src="ui-card-lock.webp" alt="잠김"></div><figcaption>무기 카드 · 기본 · 선택 · 잠김</figcaption></figure></div><div class="carrow">→</div><figure class="fin"><img src="equip.webp" alt="장비 창"><figcaption>완성 · 장비 창</figcaption></figure></div></div>
 <div class="combo"><h3>로딩</h3><div class="cb-in"><div class="cparts"><figure><img src="ui-gauge.webp" alt="로딩 게이지 틀"><figcaption>로딩 게이지 틀</figcaption></figure></div><div class="carrow">→</div><figure class="fin"><img src="ui-loading.webp" alt="로딩"><figcaption>완성 · 로딩 화면</figcaption></figure></div></div>
 <div class="combo"><h3>설정 (ESC)</h3><div class="cb-in"><div class="cparts"><p class="none">별도 파츠 없이 공통 틀과 버튼으로 구성</p></div><div class="carrow">→</div><figure class="fin"><img src="ui-settings.webp" alt="설정 (ESC)"><figcaption>완성 · 설정 창</figcaption></figure></div></div>
@@ -527,7 +527,7 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
 document.querySelectorAll('figure img, .pimg').forEach(i=>i.addEventListener('click',()=>{const d=document.createElement('dialog');d.className='lb';const b=new Image();b.src=i.src;b.alt=i.alt;d.append(b);d.onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal()}));
 document.querySelectorAll('a[aria-disabled=true]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
 const sp=[...document.querySelectorAll('.spread')];let cur=0;
-function lab(){document.getElementById('pno').textContent=(cur+1)+' / '+sp.length;document.getElementById('prev').disabled=cur===0;const nx=document.getElementById('next');nx.textContent=cur===sp.length-1?'처음으로 ↺':'다음 장 →'}
+function lab(){document.getElementById('pno').textContent=(cur+1)+' / '+sp.length;document.getElementById('prev').disabled=cur===0;const nx=document.getElementById('next');nx.textContent=cur===sp.length-1?'표지로 ↺':'다음 장 →'}
 let busy=false;const book=document.getElementById('book');
 function face(pg){const f=document.createElement('div');f.className='face';const c=pg.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));f.append(c);return f}
 function go(n){if(busy||n<0||n>=sp.length||n===cur)return;
@@ -540,10 +540,12 @@ function go(n){if(busy||n<0||n>=sp.length||n===cur)return;
  requestAnimationFrame(()=>requestAnimationFrame(()=>leaf.classList.add('turn')));
  setTimeout(()=>{cur=n;sp[cur].classList.add('on');base.remove();leaf.remove();busy=false;lab()},1450)}
 const cover=document.getElementById('cover');
-function openBook(){if(!book.classList.contains('closed'))return;cover.style.left='50%';book.classList.remove('closed');requestAnimationFrame(()=>requestAnimationFrame(()=>cover.classList.add('open')));setTimeout(()=>cover.remove(),1850)}
+function openBook(){if(!book.classList.contains('closed')||busy)return;busy=true;book.classList.remove('closed');setTimeout(()=>cover.classList.add('open'),520);setTimeout(()=>{cover.classList.add('gone');busy=false},2400)}
+function closeBook(){if(busy)return;const shut=()=>{busy=true;cover.classList.remove('gone');requestAnimationFrame(()=>requestAnimationFrame(()=>cover.classList.remove('open')));setTimeout(()=>{book.classList.add('closed');setTimeout(()=>{busy=false},520)},1850)};if(cur!==0){go(0);setTimeout(shut,1500)}else shut()}
+document.querySelector('.cv-back').append(sp[0].querySelector('.pg').cloneNode(true));
 cover.onclick=openBook;cover.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')openBook()};
-lab();document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>{if(book.classList.contains('closed')){openBook();return}go(cur===sp.length-1?0:cur+1)};
-book.addEventListener('click',e=>{if(book.classList.contains('closed')||e.target.closest('img,button,a,.cb,.kb,.key,#klist,details'))return;const pg=e.target.closest('.spread.on .pg');if(!pg)return;const i=[...pg.parentNode.children].indexOf(pg);i===0?go(cur-1):go(cur===sp.length-1?0:cur+1)});
+lab();document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>{if(book.classList.contains('closed')){openBook();return}cur===sp.length-1?closeBook():go(cur+1)};
+book.addEventListener('click',e=>{if(book.classList.contains('closed')||e.target.closest('img,button,a,.cb,.kb,.key,#klist,details'))return;const pg=e.target.closest('.spread.on .pg');if(!pg)return;const i=[...pg.parentNode.children].indexOf(pg);i===0?go(cur-1):(cur===sp.length-1?closeBook():go(cur+1))});
 let sx=null;book.addEventListener('pointerdown',e=>{sx=e.clientX});book.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>60)d<0?go(cur+1):go(cur-1)});
 document.getElementById('book').addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
 const G=[['이동','g-move',[['WASD',['W','A','S','D'],'이동'],['SPACE',['SPACE'],'점프 · 공중에서 한 번 더 누르면 2단 점프'],['C',['C','CTRL'],'앉기 · 낮은 엄폐물 뒤에서 몸이 다 가려짐']]],
