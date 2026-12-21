@@ -109,6 +109,8 @@ details.flow[open] summary:after{content:"접기 ▴"}
 @media(max-width:900px){.cb-in{grid-template-columns:1fr}.carrow{transform:rotate(90deg)}.spellic{padding:16px 0}}
 .turn{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.turn figure{margin:0;background:#3d3d3d;border:1px solid var(--line2);border-radius:8px;overflow:hidden}.turn img{border:0;width:100%;aspect-ratio:3/4;object-fit:contain;background:#3d3d3d}.turn figcaption{text-align:center;padding:6px 0}
 .rocks{margin:14px 0 0}.rocks img{width:100%}.rocks figcaption{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.book .pg{zoom:var(--z,1)}
+@media(max-width:1239px){.marks{display:none}}
 .flipbase{z-index:1}
 .leaf{position:absolute;top:0;bottom:0;width:50%;z-index:3;transform-style:preserve-3d;transition:transform 1.4s cubic-bezier(.4,.05,.25,1)}
 .leaf.r{left:50%;transform-origin:left center}.leaf.l{left:0;transform-origin:right center}
@@ -554,6 +556,7 @@ function go(n){if(busy||n<0||n>=sp.length||n===cur)return;
  setTimeout(()=>{cur=n;sp[cur].classList.add('on');base.remove();leaf.remove();busy=false;lab()},1450)}
 const cover=document.getElementById('cover');
 const narrow=()=>matchMedia('(max-width:900px)').matches;
+function fit(){const w=book.getBoundingClientRect().width;book.style.setProperty('--z',narrow()?1:Math.min(1,w/1040))}addEventListener('resize',fit);fit();
 function openBook(){if(!book.classList.contains('closed')||busy)return;if(narrow()){book.classList.remove('closed');return}busy=true;
  book.classList.add('half');book.classList.remove('closed');requestAnimationFrame(()=>requestAnimationFrame(()=>cover.classList.add('open')));
  setTimeout(()=>{book.classList.remove('half');cover.classList.add('gone');busy=false},1850)}
