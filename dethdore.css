@@ -169,3 +169,5 @@
 .dd-mf.dd-mf-3{grid-template-columns:repeat(3,1fr)}
 @media(max-width:760px){.dd-mf.dd-mf-3{grid-template-columns:1fr}}
 .dd-block>.dd-mf{margin-left:0}
+.dd-mf.dd-mf-2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.dd-mf.dd-mf-2{grid-template-columns:1fr}}
