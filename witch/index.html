@@ -106,7 +106,11 @@ details.flow[open] summary:after{content:"접기 ▴"}
 .k.on:hover,.k.on.sel{background:#c9a25a;color:#2b1f14;border-color:#8b6a36}
 .kinfo{margin-top:14px;min-height:96px;border:1px solid #b99c63;border-radius:6px;padding:12px 14px;background:rgba(255,255,255,.35)}
 .kinfo b{display:block;color:#3a2614;font-size:16px}
-.klist{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;font-size:13px;line-height:1.5}.klist .kh{grid-column:1/-1;font:700 12px "Noto Sans KR";color:#8b6a36;margin-top:6px;border-bottom:1px solid #c9b58b}.klist li[data-g]{display:flex;gap:8px;padding:3px 4px;border-radius:4px}.klist li b{flex:0 0 62px;color:#4a2f6b}.klist li.sel{background:rgba(201,162,90,.35)}
+.klist .kh{font:700 12px "Noto Sans KR";color:#8b6a36;margin:10px 0 4px;padding-bottom:3px;border-bottom:1px solid #c9b58b}.klist .kh:first-child{margin-top:0}.krow{display:flex;align-items:center;gap:12px;padding:5px 6px;border-radius:5px}.krow .caps{flex:0 0 120px;display:flex;gap:4px;flex-wrap:wrap}.cap{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:4px;font:700 11px "Noto Sans KR";color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.25)}.krow span.d{font-size:14px;color:#2b1f14}.krow.sel{background:rgba(201,162,90,.35)}
+.g-move{background:#3f5f93}.g-fight{background:#9a3f3a}.g-magic{background:#9a7428}.g-ui{background:#5a5560}
+.k.on.g-move{background:#3f5f93;border-color:#2a3f63}.k.on.g-fight{background:#9a3f3a;border-color:#6a2a27}.k.on.g-magic{background:#9a7428;border-color:#6a4f1a}.k.on.g-ui{background:#5a5560;border-color:#3a363f}
+.kleg{display:flex;gap:12px;margin-top:14px;font-size:13px}.kleg span{color:#fff;padding:2px 10px;border-radius:99px}
+.car{position:relative;margin-top:8px}.car .sl{display:none;margin:0}.car .sl.on{display:block}.car .sl img{border:1px solid #b99c63;cursor:zoom-in}.car figcaption{color:#5a4630;font-size:13px}.car .cb{position:absolute;top:38%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid #8b6a36;background:rgba(43,31,20,.8);color:#f3e8cf;font-size:20px;cursor:pointer}.car .prev{left:8px}.car.dark figcaption{color:var(--dim)}.car.dark .cb{top:45%;width:46px;height:46px;font-size:26px;border-color:var(--gold)}.car.dark .sl img{border-color:var(--line2)}.car .next{right:8px}
 .mouse{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
 .mouse div{border:1px solid #b99c63;border-radius:6px;padding:8px 10px;background:rgba(255,255,255,.3);font-size:14px}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
@@ -218,19 +222,33 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
     </div>
     <div class="spread">
       <div class="pg"><span class="pn">PAGE 7</span><h4>키보드</h4><hr>
+        <p>색이 칠해진 키만 씁니다. 키에 마우스를 올리면 오른쪽 설명이 함께 표시됩니다.</p>
         <div class="kb" id="kb"></div>
-        <ul class="klist" id="klist"></ul></div>
-      <div class="pg"><span class="pn">PAGE 8</span><h4>마우스 · 사격 세 단계</h4><hr>
+        <div class="kleg"><span class="g-move">이동</span><span class="g-fight">전투</span><span class="g-magic">마법 · 점령</span><span class="g-ui">창</span></div></div>
+      <div class="pg"><span class="pn">PAGE 8</span><h4>키 설명</h4><hr>
+        <div class="klist" id="klist"></div></div>
+    </div>
+    <div class="spread">
+      <div class="pg"><span class="pn">PAGE 9</span><h4>마우스 · 사격 세 단계</h4><hr>
         <div class="mouse"><div><b>좌클릭</b><br>쏘기</div><div><b>우클릭 누르고 있기</b><br>어깨 너머 견착</div><div><b>우클릭 한 번</b><br>1인칭 조준경</div><div><b>휠</b><br>주무기 ↔ 권총</div></div>
         <ul style="margin-top:12px"><li><b>그냥 쏘기</b> : 탄이 넓게 퍼집니다. 가까운 적을 견제할 때.</li><li><b>견착</b> : 퍼짐이 크게 줄고, 이동은 느려집니다.</li><li><b>조준경</b> : 가장 정확하지만 가장 느리게 움직입니다.</li></ul>
         <p><b>L-SHIFT</b>로 장착한 마법을 씁니다. 점멸(5초) · 힐(12초) · 쉴드(12초) 중 하나입니다.</p></div>
+      <div class="pg"><span class="pn">PAGE 10</span><h4>마녀의 저주</h4><hr>
+        <p>경기 중간에 "마녀의 저주가 시작됩니다"라는 경고와 함께 10초 카운트다운이 흐르면, 이벤트 하나가 벌어집니다.</p>
+        <div class="car" id="car">
+          <div class="slides">
+            <figure class="sl on"><img src="moon-mid.webp" alt="만월 이벤트"><figcaption><b>만월</b> · 보름달이 뜨고 마법 재사용 시간이 절반으로 줄어듭니다.</figcaption></figure>
+            <figure class="sl"><img src="arena-moon.webp" alt="만월 이벤트 전경"><figcaption><b>만월</b> · 달빛이 아레나 전체를 덮습니다.</figcaption></figure>
+          </div>
+          <button class="cb prev" aria-label="이전 그림">‹</button><button class="cb next" aria-label="다음 그림">›</button>
+        </div>
+        <ul style="margin-top:10px"><li><b>마법 폭격</b> : 바닥에 마법진이 먼저 나타나고 곧 불타는 운석이 떨어집니다. 지붕 아래로 피하세요.</li><li><b>안개</b> : 시야가 짧아져 가까운 싸움이 늘어납니다.</li></ul></div>
     </div>
     <div class="spread">
-      <div class="pg"><span class="pn">PAGE 9</span><h4>마녀의 저주</h4><hr>
-        <p>경기 중간에 "마녀의 저주가 시작됩니다"라는 경고와 함께 10초 카운트다운이 흐르면, 이벤트 하나가 벌어집니다.</p>
-        <ul><li><b>마법 폭격</b> : 바닥에 마법진이 먼저 나타나고 곧 불타는 운석이 떨어집니다. 지붕 아래로 피하세요.</li><li><b>만월</b> : 마법 재사용 시간이 절반으로 줄어듭니다.</li><li><b>안개</b> : 시야가 짧아져 가까운 싸움이 늘어납니다.</li></ul></div>
-      <div class="pg"><span class="pn">PAGE 10</span><h4>이기는 요령</h4><hr>
-        <ul><li>제단으로 가는 길은 하나가 아닙니다. 막힌 길 말고 옆 길로 돌아 들어가세요.</li><li>낮은 엄폐물 뒤에서 앉으면 몸이 다 가려집니다. <b>Q · E</b>로 몸만 살짝 기울여 쏘세요.</li><li>쉴드를 쓴 적은 스나이퍼 한 발로 쓰러지지 않습니다.</li><li>맵 바깥은 낭떠러지입니다. 떨어지면 쓰러진 것으로 처리됩니다.</li></ul>
+      <div class="pg"><span class="pn">PAGE 11</span><h4>이기는 요령</h4><hr>
+        <ul><li>제단으로 가는 길은 하나가 아닙니다. 막힌 길 말고 옆 길로 돌아 들어가세요.</li><li>낮은 엄폐물 뒤에서 앉으면 몸이 다 가려집니다. <b>Q · E</b>로 몸만 살짝 기울여 쏘세요.</li><li>쉴드를 쓴 적은 스나이퍼 한 발로 쓰러지지 않습니다.</li><li>맵 바깥은 낭떠러지입니다. 떨어지면 쓰러진 것으로 처리됩니다.</li></ul></div>
+      <div class="pg story"><span class="pn">EPILOGUE</span><h4>이제, 제단으로</h4><hr>
+        <img class="pimg" src="match.webp" alt="스폰 지점에서 출발을 기다리는 마녀들">
         <p class="sign">— 행운을 빕니다, 마녀여.</p></div>
     </div>
 
@@ -240,7 +258,13 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
 
 <section class="chapter" id="level"><div class="wrap">
   <div class="ch-head"><span class="no">CHAPTER I</span><h2>레벨 디자인</h2><div class="orn"></div><p>스폰에서 나서는 순간부터 여러 갈래 길이 열리도록 설계했습니다. 어느 길을 고르느냐가 곧 전술이 됩니다.</p></div>
-  <figure><img src="level-plan.webp" alt="레벨 평면도" id="levelplan"><figcaption>레벨 평면도 · 양 끝이 두 팀의 스폰, 중앙이 제단, 위아래 파란 구역이 높은 방, 주황이 계단, 보라 선이 단</figcaption></figure>
+  <div class="car dark">
+    <div class="slides">
+      <figure class="sl on"><img src="level-plan.webp" alt="레벨 평면도"><figcaption>1 / 2 · 레벨 평면도 · 양 끝이 두 팀의 스폰, 중앙이 제단, 위아래 파란 구역이 높은 방, 주황이 계단, 보라 선이 단</figcaption></figure>
+      <figure class="sl"><img src="level-graybox.webp" alt="그레이박스 더미맵"><figcaption>2 / 2 · 같은 평면도로 세운 그레이박스 더미맵 · 1m · 5m · 10m 격자로 거리와 높이를 확인</figcaption></figure>
+    </div>
+    <button class="cb prev" aria-label="이전 그림">‹</button><button class="cb next" aria-label="다음 그림">›</button>
+  </div>
   <div class="gal g2"><figure><img src="arena-day.webp" alt="숲 협곡 아레나 전경 낮"><figcaption>아레나 전경 · 낮</figcaption></figure><figure><img src="arena-moon.webp" alt="숲 협곡 아레나 전경 만월"><figcaption>아레나 전경 · 만월 이벤트</figcaption></figure></div>
   <div class="two" style="margin-top:36px">
     <ul class="rules">
@@ -444,23 +468,24 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
 <footer><div class="wrap"><span>© 2026 김경태 · Game Design Portfolio</span><a href="#top">맨 위로 ↑</a></div></footer>
 
 <script>
-document.querySelectorAll('figure img').forEach(i=>i.addEventListener('click',()=>{const d=document.createElement('dialog');d.className='lb';const b=new Image();b.src=i.src;b.alt=i.alt;d.append(b);d.onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal()}));
+document.querySelectorAll('figure img, .pimg').forEach(i=>i.addEventListener('click',()=>{const d=document.createElement('dialog');d.className='lb';const b=new Image();b.src=i.src;b.alt=i.alt;d.append(b);d.onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal()}));
 document.querySelectorAll('a[aria-disabled=true]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
 const sp=[...document.querySelectorAll('.spread')];let cur=0;
 function lab(){document.getElementById('pno').textContent=(cur+1)+' / '+sp.length;document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===sp.length-1}
 function go(n){if(n<0||n>=sp.length||n===cur)return;const old=sp[cur];old.classList.remove('on');old.classList.add(n>cur?'out-l':'out-r');setTimeout(()=>old.classList.remove('out-l','out-r'),600);cur=n;sp[cur].classList.add('on');lab()}
 lab();document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
 document.getElementById('book').addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
-const G=[['이동',[['WASD','W A S D','이동'],['SPACE','SPACE','점프 · 공중에서 한 번 더'],['C','C / CTRL','앉기']]],
-['전투',[['R','R','재장전'],['12','1 / 2','주무기 / 권총'],['QE','Q / E','상체 기울이기']]],
-['마법 · 점령',[['LS','L-SHIFT','마법 쓰기'],['F','F','제단 점령 (3초)']]],
-['창',[['P','P','무기 창'],['TAB','TAB','점수판'],['ESC','ESC','설정']]]];
-const KEY={W:'WASD',A:'WASD',S:'WASD',D:'WASD',SPACE:'SPACE',C:'C',CTRL:'C',R:'R','1':'12','2':'12',Q:'QE',E:'QE','L-SHIFT':'LS',F:'F',P:'P',TAB:'TAB',ESC:'ESC'};
+const G=[['이동','g-move',[['WASD',['W','A','S','D'],'이동'],['SPACE',['SPACE'],'점프 · 공중에서 한 번 더 누르면 2단 점프'],['C',['C','CTRL'],'앉기 · 낮은 엄폐물 뒤에서 몸이 다 가려짐']]],
+['전투','g-fight',[['R',['R'],'재장전'],['12',['1','2'],'주무기 · 권총으로 바꾸기'],['QE',['Q','E'],'상체 기울이기 · 몸을 숨긴 채 옆으로 내밀어 쏘기']]],
+['마법 · 점령','g-magic',[['LS',['L-SHIFT'],'장착한 마법 쓰기'],['F',['F'],'제단 점령 (3초 누르기)']]],
+['창','g-ui',[['P',['P'],'경기 중 무기 창'],['TAB',['TAB'],'점수판'],['ESC',['ESC'],'설정']]]];
+const KEY={},GRP={};G.forEach(([t,c,items])=>items.forEach(([id,keys])=>{GRP[id]=c;keys.forEach(k=>KEY[k]=id)}));
 const rows=[[['ESC'],['1'],['2'],['3'],['4'],['5'],['6'],['7'],['8'],['9'],['0']],[['TAB','w15'],['Q'],['W'],['E'],['R'],['T'],['Y'],['U'],['I'],['O'],['P']],[['CAPS','w15'],['A'],['S'],['D'],['F'],['G'],['H'],['J'],['K'],['L']],[['L-SHIFT','w2'],['Z'],['X'],['C'],['V'],['B'],['N'],['M']],[['CTRL','w15'],['ALT','w15'],['SPACE','sp']]];
 const kb=document.getElementById('kb'),kl=document.getElementById('klist');
 function hl(id,on){document.querySelectorAll('[data-g="'+id+'"]').forEach(x=>x.classList.toggle('sel',on))}
-rows.forEach(r=>{const row=document.createElement('div');row.className='kr';r.forEach(([k,c])=>{const el=document.createElement('div');el.className='k'+(c?' '+c:'');el.textContent=k;const id=KEY[k];if(id){el.classList.add('on');el.dataset.g=id;el.onmouseenter=()=>hl(id,true);el.onmouseleave=()=>hl(id,false)}row.append(el)});kb.append(row)});
-G.forEach(([t,items])=>{const h=document.createElement('li');h.className='kh';h.textContent=t;kl.append(h);items.forEach(([id,k,d])=>{const li=document.createElement('li');li.dataset.g=id;li.innerHTML='<b>'+k+'</b><span>'+d+'</span>';li.onmouseenter=()=>hl(id,true);li.onmouseleave=()=>hl(id,false);kl.append(li)})});
+rows.forEach(r=>{const row=document.createElement('div');row.className='kr';r.forEach(([k,c])=>{const el=document.createElement('div');el.className='k'+(c?' '+c:'');el.textContent=k;const id=KEY[k];if(id){el.classList.add('on',GRP[id]);el.dataset.g=id;el.onmouseenter=()=>hl(id,true);el.onmouseleave=()=>hl(id,false)}row.append(el)});kb.append(row)});
+G.forEach(([t,c,items])=>{const h=document.createElement('div');h.className='kh';h.textContent=t;kl.append(h);items.forEach(([id,keys,d])=>{const r=document.createElement('div');r.className='krow';r.dataset.g=id;r.innerHTML='<span class="caps">'+keys.map(k=>'<span class="cap '+c+'">'+k+'</span>').join('')+'</span><span class="d">'+d+'</span>';r.onmouseenter=()=>hl(id,true);r.onmouseleave=()=>hl(id,false);kl.append(r)})});
+document.querySelectorAll('.car').forEach(c=>{const s=[...c.querySelectorAll('.sl')];let i=0;const show=n=>{s[i].classList.remove('on');i=(n+s.length)%s.length;s[i].classList.add('on')};c.querySelector('.prev').onclick=()=>show(i-1);c.querySelector('.next').onclick=()=>show(i+1)});
 const marks=[...document.querySelectorAll('.marks a')];const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)marks.forEach(m=>m.classList.toggle('on',m.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});marks.forEach(m=>{const s=document.querySelector(m.getAttribute('href'));s&&io.observe(s)});
 </script>
 </body>
