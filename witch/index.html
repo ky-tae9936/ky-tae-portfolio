@@ -83,7 +83,7 @@ details.flow[open] summary:after{content:"접기 ▴"}
 .spread.on{opacity:1;visibility:visible}
 .spread.out-l{transform:translateX(-40px) rotateY(8deg)}
 .spread.out-r{transform:translateX(40px) rotateY(-8deg)}
-.pg{padding:32px 40px;overflow:auto;font-size:15px;line-height:1.75}
+.pg{padding:30px 38px;overflow:hidden;font-size:15px;line-height:1.75}
 .pg h4{font:700 24px "Noto Serif KR",serif;margin:0 0 4px;color:#3a2614}
 .pg .pn{font:700 11px Cinzel,serif;letter-spacing:.3em;color:#8b6a36}
 .pg hr{border:0;border-top:1px solid #b99c63;margin:10px 0 14px}
@@ -93,7 +93,7 @@ details.flow[open] summary:after{content:"접기 ▴"}
 .pg.story{font:500 16px/2 "Noto Serif KR",serif}
 .pg .drop:first-letter{float:left;font:700 54px/0.9 "Cinzel Decorative",serif;color:#7a4a1c;margin:6px 8px 0 0}
 .pg .sign{text-align:right;font-style:italic;color:#6b4a24;margin-top:18px}
-.pg .pimg{margin-top:12px;border:1px solid #b99c63;border-radius:4px}
+.pg .pimg{margin-top:12px;border:1px solid #b99c63;border-radius:4px;width:100%;max-height:210px;object-fit:cover}
 .book-nav{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:34px}
 .book-nav button{background:#2b2019;border:1px solid var(--line2);color:var(--ink);padding:10px 18px;border-radius:6px;font:700 14px "Noto Sans KR";cursor:pointer}
 .book-nav button:disabled{opacity:.35;cursor:default}
@@ -106,11 +106,11 @@ details.flow[open] summary:after{content:"접기 ▴"}
 .k.on:hover,.k.on.sel{background:#c9a25a;color:#2b1f14;border-color:#8b6a36}
 .kinfo{margin-top:14px;min-height:96px;border:1px solid #b99c63;border-radius:6px;padding:12px 14px;background:rgba(255,255,255,.35)}
 .kinfo b{display:block;color:#3a2614;font-size:16px}
-.klist .kh{font:700 12px "Noto Sans KR";color:#8b6a36;margin:10px 0 4px;padding-bottom:3px;border-bottom:1px solid #c9b58b}.klist .kh:first-child{margin-top:0}.krow{display:flex;align-items:center;gap:12px;padding:5px 6px;border-radius:5px}.krow .caps{flex:0 0 120px;display:flex;gap:4px;flex-wrap:wrap}.cap{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:4px;font:700 11px "Noto Sans KR";color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.25)}.krow span.d{font-size:14px;color:#2b1f14}.krow.sel{background:rgba(201,162,90,.35)}
+.klist .kh{font:700 12px "Noto Sans KR";color:#8b6a36;margin:6px 0 2px;padding-bottom:2px;border-bottom:1px solid #c9b58b}.klist .kh:first-child{margin-top:0}.krow{display:flex;align-items:center;gap:12px;padding:3px 6px;border-radius:5px}.krow .caps{flex:0 0 120px;display:flex;gap:4px;flex-wrap:wrap}.cap{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:4px;font:700 11px "Noto Sans KR";color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.25)}.krow span.d{font-size:14px;color:#2b1f14}.krow.sel{background:rgba(201,162,90,.35)}
 .g-move{background:#3f5f93}.g-fight{background:#9a3f3a}.g-magic{background:#9a7428}.g-ui{background:#5a5560}
 .k.on.g-move{background:#3f5f93;border-color:#2a3f63}.k.on.g-fight{background:#9a3f3a;border-color:#6a2a27}.k.on.g-magic{background:#9a7428;border-color:#6a4f1a}.k.on.g-ui{background:#5a5560;border-color:#3a363f}
 .kleg{display:flex;gap:12px;margin-top:14px;font-size:13px}.kleg span{color:#fff;padding:2px 10px;border-radius:99px}
-.car{position:relative;margin-top:8px}.car .sl{display:none;margin:0}.car .sl.on{display:block}.car .sl img{border:1px solid #b99c63;cursor:zoom-in}.car figcaption{color:#5a4630;font-size:13px}.car .cb{position:absolute;top:38%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid #8b6a36;background:rgba(43,31,20,.8);color:#f3e8cf;font-size:20px;cursor:pointer}.car .prev{left:8px}.car.dark figcaption{color:var(--dim)}.car.dark .cb{top:45%;width:46px;height:46px;font-size:26px;border-color:var(--gold)}.car.dark .sl img{border-color:var(--line2)}.car .next{right:8px}
+.car{position:relative;margin-top:8px}.car .sl{display:none;margin:0}.car .sl.on{display:block}.car .sl img{border:1px solid #b99c63;cursor:zoom-in}.car figcaption{color:#5a4630;font-size:13px}.car .cb{position:absolute;top:38%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid #8b6a36;background:rgba(43,31,20,.8);color:#f3e8cf;font-size:20px;cursor:pointer}.car .prev{left:8px}.car .ph{aspect-ratio:16/9;max-height:210px;width:100%;display:grid;place-items:center;border:1px dashed #b99c63;border-radius:4px;color:#8b6a36;font-weight:700;background:rgba(255,255,255,.3)}.car .sl img{width:100%;max-height:210px;object-fit:cover}.car.dark figcaption{color:var(--dim)}.car.dark .cb{top:45%;width:46px;height:46px;font-size:26px;border-color:var(--gold)}.car.dark .sl img{border-color:var(--line2)}.car .next{right:8px}
 .mouse{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
 .mouse div{border:1px solid #b99c63;border-radius:6px;padding:8px 10px;background:rgba(255,255,255,.3);font-size:14px}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
@@ -210,7 +210,7 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
       <div class="pg"><span class="pn">PAGE 4</span><h4>로비 · 첫 플레이</h4><hr>
         <p>이름을 정하면 마녀의 집 로비로 들어옵니다.</p>
         <ol><li>처음에는 장착한 무기가 없습니다. 이 상태로 <b>플레이</b>를 누르면, 로비의 <b>장비</b> 버튼이 깜빡이며 무기부터 고르라고 알려 줍니다.</li><li>장비를 등록한 뒤 다시 <b>플레이</b>를 누르면 로딩을 거쳐 경기장으로 들어갑니다.</li><li><b>마법</b> 버튼도 처음 방문할 때 깜빡여, 기본 마법(점멸)을 바꿀 수 있다는 것을 알려 줍니다.</li></ol>
-        <img class="pimg" src="loading.webp" alt="경기장으로 들어가는 로딩 화면"></div>
+        <img class="pimg" src="lobby.webp" alt="로비 · 마녀의 집"></div>
     </div>
     <div class="spread">
       <div class="pg"><span class="pn">PAGE 5</span><h4>장비 등록</h4><hr>
@@ -232,23 +232,25 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
       <div class="pg"><span class="pn">PAGE 9</span><h4>마우스 · 사격 세 단계</h4><hr>
         <div class="mouse"><div><b>좌클릭</b><br>쏘기</div><div><b>우클릭 누르고 있기</b><br>어깨 너머 견착</div><div><b>우클릭 한 번</b><br>1인칭 조준경</div><div><b>휠</b><br>주무기 ↔ 권총</div></div>
         <ul style="margin-top:12px"><li><b>그냥 쏘기</b> : 탄이 넓게 퍼집니다. 가까운 적을 견제할 때.</li><li><b>견착</b> : 퍼짐이 크게 줄고, 이동은 느려집니다.</li><li><b>조준경</b> : 가장 정확하지만 가장 느리게 움직입니다.</li></ul>
-        <p><b>L-SHIFT</b>로 장착한 마법을 씁니다. 점멸(5초) · 힐(12초) · 쉴드(12초) 중 하나입니다.</p></div>
-      <div class="pg"><span class="pn">PAGE 10</span><h4>마녀의 저주</h4><hr>
-        <p>경기 중간에 "마녀의 저주가 시작됩니다"라는 경고와 함께 10초 카운트다운이 흐르면, 이벤트 하나가 벌어집니다.</p>
-        <div class="car" id="car">
-          <div class="slides">
-            <figure class="sl on"><img src="moon-mid.webp" alt="만월 이벤트"><figcaption><b>만월</b> · 보름달이 뜨고 마법 재사용 시간이 절반으로 줄어듭니다.</figcaption></figure>
-            <figure class="sl"><img src="arena-moon.webp" alt="만월 이벤트 전경"><figcaption><b>만월</b> · 달빛이 아레나 전체를 덮습니다.</figcaption></figure>
-          </div>
-          <button class="cb prev" aria-label="이전 그림">‹</button><button class="cb next" aria-label="다음 그림">›</button>
-        </div>
-        <ul style="margin-top:10px"><li><b>마법 폭격</b> : 바닥에 마법진이 먼저 나타나고 곧 불타는 운석이 떨어집니다. 지붕 아래로 피하세요.</li><li><b>안개</b> : 시야가 짧아져 가까운 싸움이 늘어납니다.</li></ul></div>
+        <p>탄이 떨어졌는데 적이 가까우면, 재장전보다 <b>권총으로 바꾸는 것</b>이 빠릅니다.</p></div>
+      <div class="pg"><span class="pn">PAGE 10</span><h4>마법</h4><hr>
+        <p>로비에서 고른 마법 하나를 <b>L-SHIFT</b>로 씁니다. 쓰고 나면 재사용 시간이 지나야 다시 쓸 수 있습니다.</p>
+        <ul><li><b>점멸</b> (5초) : 이동 방향으로 순간이동. 위험에서 빠지거나 거리를 좁힐 때</li><li><b>힐</b> (12초) : 즉시 20, 이어서 3초간 30 회복</li><li><b>쉴드</b> (12초) : 4.5초 동안 피해 90 흡수. 제단 의식처럼 몸을 드러내야 할 때</li></ul>
+        <img class="pimg" src="spells.webp" alt="마법 장착 화면"></div>
     </div>
     <div class="spread">
-      <div class="pg"><span class="pn">PAGE 11</span><h4>이기는 요령</h4><hr>
-        <ul><li>제단으로 가는 길은 하나가 아닙니다. 막힌 길 말고 옆 길로 돌아 들어가세요.</li><li>낮은 엄폐물 뒤에서 앉으면 몸이 다 가려집니다. <b>Q · E</b>로 몸만 살짝 기울여 쏘세요.</li><li>쉴드를 쓴 적은 스나이퍼 한 발로 쓰러지지 않습니다.</li><li>맵 바깥은 낭떠러지입니다. 떨어지면 쓰러진 것으로 처리됩니다.</li></ul></div>
-      <div class="pg story"><span class="pn">EPILOGUE</span><h4>이제, 제단으로</h4><hr>
-        <img class="pimg" src="match.webp" alt="스폰 지점에서 출발을 기다리는 마녀들">
+      <div class="pg"><span class="pn">PAGE 11</span><h4>마녀의 저주</h4><hr>
+        <p>경기 중간에 "마녀의 저주가 시작됩니다"라는 경고와 함께 10초 카운트다운이 흐르면, 세 가지 중 하나가 벌어집니다.</p>
+        <div class="car" id="car">
+          <div class="slides">
+            <figure class="sl on"><img src="moon-mid.webp" alt="만월 이벤트"><figcaption><b>1 / 3 · 만월</b> · 보름달이 뜨고 마법 재사용 시간이 절반으로 줄어듭니다.</figcaption></figure>
+            <figure class="sl"><div class="ph">안개 장면 준비 중</div><figcaption><b>2 / 3 · 안개</b> · 시야가 짧아져 가까운 거리 싸움이 늘어납니다.</figcaption></figure>
+            <figure class="sl"><div class="ph">마법 폭격 장면 준비 중</div><figcaption><b>3 / 3 · 마법 폭격</b> · 바닥에 마법진이 먼저 나타나고 곧 불타는 운석이 떨어집니다. 지붕 아래로 피하세요.</figcaption></figure>
+          </div>
+          <button class="cb prev" aria-label="이전 그림">‹</button><button class="cb next" aria-label="다음 그림">›</button>
+        </div></div>
+      <div class="pg"><span class="pn">PAGE 12</span><h4>이기는 요령</h4><hr>
+        <ul><li>제단으로 가는 길은 하나가 아닙니다. 막힌 길 말고 옆 길로 돌아 들어가세요.</li><li>의식하는 한 명은 무방비합니다. 나머지는 주변 고지대에서 지켜 주세요.</li><li>낮은 엄폐물 뒤에서 앉으면 몸이 다 가려집니다. <b>Q · E</b>로 몸만 살짝 기울여 쏘세요.</li><li>쉴드를 쓴 적은 스나이퍼 한 발로 쓰러지지 않습니다.</li><li>맵 바깥은 낭떠러지입니다. 떨어지면 쓰러진 것으로 처리됩니다.</li></ul>
         <p class="sign">— 행운을 빕니다, 마녀여.</p></div>
     </div>
 
