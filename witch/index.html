@@ -108,6 +108,8 @@ details.flow[open] summary:after{content:"접기 ▴"}
 @keyframes pgin{from{transform:perspective(1400px) rotateY(-70deg);opacity:.2}to{transform:none;opacity:1}}.spread.on.mflip{animation:pgin .7s ease-out;transform-origin:left center}
 .pg{cursor:default}.book:not(.closed) .spread.on .pg:nth-child(2){cursor:e-resize}.book:not(.closed) .spread.on .pg:nth-child(1){cursor:w-resize}
 @media(max-width:900px){.cb-in{grid-template-columns:1fr}.carrow{transform:rotate(90deg)}.spellic{padding:16px 0}}
+.turn{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.turn figure{margin:0;background:#3d3d3d;border:1px solid var(--line2);border-radius:8px;overflow:hidden}.turn img{border:0;width:100%;aspect-ratio:3/4;object-fit:contain;background:#3d3d3d}.turn figcaption{text-align:center;padding:6px 0}
+.rocks{margin:14px 0 0}.rocks img{width:100%}.rocks figcaption{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
 .flipbase{z-index:1}
 .leaf{position:absolute;top:0;bottom:0;width:50%;z-index:3;transform-style:preserve-3d;transition:transform 1.4s cubic-bezier(.4,.05,.25,1)}
 .leaf.r{left:50%;transform-origin:left center}.leaf.l{left:0;transform-origin:right center}
@@ -189,8 +191,9 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
   <a href="#mode"><i>V</i>점령 모드</a>
   <a href="#bot"><i>VI</i>봇 AI</a>
   <a href="#ui"><i>VII</i>UI</a>
-  <a href="#balance"><i>VIII</i>밸런스</a>
-  <a href="#ai"><i>IX</i>AI 활용</a>
+  <a href="#model"><i>VIII</i>3D 모델</a>
+  <a href="#balance"><i>IX</i>밸런스</a>
+  <a href="#ai"><i>X</i>AI 활용</a>
 </nav>
 
 <header class="hero" id="top">
@@ -475,8 +478,19 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
   </ul>
 </div></section>
 
+<section class="chapter" id="model"><div class="wrap">
+  <div class="ch-head"><span class="no">CHAPTER VIII</span><h2>3D 모델</h2><div class="orn"></div><p>게임에 들어간 캐릭터와 지형 모델입니다. 무기 4종 모델은 II 무기 장에 있습니다.</p></div>
+  <h3>마녀 캐릭터</h3>
+  <div class="turn"><figure><img src="model-witch-front.webp" alt="마녀 캐릭터 앞"><figcaption>앞</figcaption></figure><figure><img src="model-witch-side.webp" alt="마녀 캐릭터 옆"><figcaption>옆</figcaption></figure><figure><img src="model-witch-back.webp" alt="마녀 캐릭터 뒤"><figcaption>뒤</figcaption></figure></div>
+  <h3 style="margin-top:34px">바위 6종 · 경량화</h3>
+  <p class="note" style="margin-top:0">숲 아레나 지형에 쓰는 바위입니다. 고해상도 원본을 그대로 쓰면 맵 전체가 무거워져서, 한 개당 폴리곤을 3,200~4,200개 수준으로 줄였습니다.</p>
+  <figure class="rocks"><img src="model-rocks-a.webp" alt="직벽 절벽, 계단 바위, 뾰족 바위"><figcaption><span>직벽 절벽 · 4,200</span><span>계단 바위 · 4,199</span><span>뾰족 바위 · 3,600</span></figcaption></figure>
+  <figure class="rocks"><img src="model-rocks-b.webp" alt="사각 바위, 절벽 턱, 둥근 바위"><figcaption><span>사각 바위 · 2,091,047 → 3,198</span><span>절벽 턱 · 1,818,601 → 3,200</span><span>둥근 바위 · 1,089,807 → 3,199</span></figcaption></figure>
+  <p class="note">숫자는 삼각형 폴리곤 수입니다.</p>
+</div></section>
+
 <section class="chapter" id="balance"><div class="wrap">
-  <div class="ch-head"><span class="no">CHAPTER VIII</span><h2>밸런스 설계 방법</h2><div class="orn"></div><p>무기와 마법의 밸런스는 '역할을 먼저 정하고, 계산으로 확인하고, 봇 대전으로 검증하는' 순서로 잡습니다.</p></div>
+  <div class="ch-head"><span class="no">CHAPTER IX</span><h2>밸런스 설계 방법</h2><div class="orn"></div><p>무기와 마법의 밸런스는 '역할을 먼저 정하고, 계산으로 확인하고, 봇 대전으로 검증하는' 순서로 잡습니다.</p></div>
   <div class="tblw"><table class="tbl">
     <thead><tr><th>단계</th><th>무기</th><th>마법</th></tr></thead>
     <tbody>
@@ -495,7 +509,7 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
 </div></section>
 
 <section class="chapter" id="ai"><div class="wrap">
-  <div class="ch-head"><span class="no">CHAPTER IX</span><h2>AI 활용 · AI 팀 운영</h2><div class="orn"></div><p>AI 여러 개를 하나의 팀처럼 묶고, 지시서 한 장으로 일이 흘러가게 설계했습니다. 저는 방향을 정하고, 결과를 직접 플레이해 승인하거나 반려했습니다.</p></div>
+  <div class="ch-head"><span class="no">CHAPTER X</span><h2>AI 활용 · AI 팀 운영</h2><div class="orn"></div><p>AI 여러 개를 하나의 팀처럼 묶고, 지시서 한 장으로 일이 흘러가게 설계했습니다. 저는 방향을 정하고, 결과를 직접 플레이해 승인하거나 반려했습니다.</p></div>
   <ol class="steps">
     <li data-n="1"><h4>방향 결정 · AI 토론</h4><p class="note">쟁점마다 한 AI가 제안하고 다른 AI가 반론해 결론을 냅니다. 저는 승인하거나 다른 안을 냅니다.</p>
 <div class="doc"><b>토론 기록 · 제단 점령 방식</b>제안 : 거점 안에 한 팀만 있으면 점수
