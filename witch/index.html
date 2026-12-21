@@ -51,6 +51,7 @@ h3:before{content:"";width:18px;height:1px;background:var(--gold)}
 .rules b:after{content:" :";color:var(--dim);font-weight:400}
 figure{margin:0}
 figure img{width:100%;border-radius:6px;border:1px solid var(--line2);cursor:zoom-in;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+img[src^="model-"]{background:#2b2d36;object-fit:contain;aspect-ratio:16/7;padding:10px}
 figcaption{font-size:13px;color:var(--dim);margin-top:8px}
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
 .gal.g2{grid-template-columns:1fr 1fr}
@@ -105,6 +106,7 @@ details.flow[open] summary:after{content:"접기 ▴"}
 .k.on:hover,.k.on.sel{background:#c9a25a;color:#2b1f14;border-color:#8b6a36}
 .kinfo{margin-top:14px;min-height:96px;border:1px solid #b99c63;border-radius:6px;padding:12px 14px;background:rgba(255,255,255,.35)}
 .kinfo b{display:block;color:#3a2614;font-size:16px}
+.klist{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;font-size:13px;line-height:1.5}.klist .kh{grid-column:1/-1;font:700 12px "Noto Sans KR";color:#8b6a36;margin-top:6px;border-bottom:1px solid #c9b58b}.klist li[data-g]{display:flex;gap:8px;padding:3px 4px;border-radius:4px}.klist li b{flex:0 0 62px;color:#4a2f6b}.klist li.sel{background:rgba(201,162,90,.35)}
 .mouse{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
 .mouse div{border:1px solid #b99c63;border-radius:6px;padding:8px 10px;background:rgba(255,255,255,.3);font-size:14px}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
@@ -149,7 +151,7 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
   <img src="hero.webp" alt="제단 크리스탈 앞에서 몸을 기울여 조준하는 고양이 마녀">
   <div class="wrap">
     <p class="kicker">GAME DESIGN PORTFOLIO · KIM KYUNGTAE</p>
-    <h1>Witch Shooter<small>마녀 슈터 · 3인칭 5대5 제단 점령전</small></h1>
+    <h1>Witch Shooter<small>마녀 슈터 · TPS 점령전</small></h1>
     <p>고양이 마녀들이 마력을 담은 총으로 싸우는 팀 슈터입니다. 레벨과 전투 규칙은 제가 설계하고, AI 여러 개를 한 팀으로 묶어 구현과 검증을 맡겼습니다.</p>
     <div class="btns">
       <a class="btn gold" href="#video" aria-disabled="true">▶ 플레이 영상 <span class="tag">준비 중</span></a>
@@ -164,8 +166,8 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
 <section class="chapter" id="overview"><div class="wrap">
   <div class="ch-head"><span class="no">OVERVIEW</span><h2>한눈에 보기</h2><div class="orn"></div><p>수치는 감이 아니라 규칙에서 끌어냈습니다. 엄폐물 높이는 캐릭터 동작에서, 맵 크기는 제단까지 걸리는 시간에서 계산했고, 정한 규칙은 봇끼리 자동 대전을 돌려 다시 확인했습니다.</p></div>
   <dl class="facts">
-    <div><dt>장르</dt><dd>TPS 5대5 점령전</dd></div>
-    <div><dt>엔진</dt><dd>Godot 4.7</dd></div>
+    <div><dt>장르</dt><dd>TPS 점령전</dd></div>
+    <div><dt>인원</dt><dd>3대3 → 5대5 확장</dd></div>
     <div><dt>작업 지시 항목</dt><dd>40건 이상</dd></div>
     <div><dt>봇 자동 대전 기록</dt><dd>40경기 이상</dd></div>
   </dl>
@@ -173,7 +175,7 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
     <div><h4>기획 · 김경태</h4><ul><li>레벨 구조와 규격, 전투 규칙과 수치 기준 결정</li><li>AI 토론 결론 승인 · 반려, 대안 제시</li><li>지시서 검토 후 전달, 직접 플레이로 검수</li><li>Tripo로 무기 · 캐릭터 · 제단 3D 모델 생성</li></ul></div>
     <div><h4>구현 · 검증 · AI 팀</h4><ul><li>Claude : 기획 정리, 지시서 작성, UI 시안 프롬프트 작성</li><li>Gemini : 프롬프트로 UI 시안 이미지 생성</li><li>Orca 리더(Claude Code) : 작업 배정 · 검수 · 커밋</li><li>Antigravity · Claude : 구현, 헤드리스 검증, 봇 자동 대전</li></ul></div>
   </div>
-  <div id="video" style="margin-top:44px"><figure><img src="cam-ots.webp" alt="오른쪽 어깨 견착 시점의 경기 화면"><figcaption>플레이 영상은 준비 중입니다 · 경기 화면(어깨 견착 시점)</figcaption></figure></div>
+  <div id="video" style="margin-top:44px"><figure><img src="match.webp" alt="팀원과 함께 스폰에서 출발하는 경기 화면"><figcaption>플레이 영상은 준비 중입니다 · 경기 시작 직전 스폰 지점</figcaption></figure></div>
 </div></section>
 
 <section class="chapter" id="manual"><div class="wrap">
@@ -191,36 +193,37 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
     <div class="spread">
       <div class="pg"><span class="pn">PAGE 1</span><h4>목표</h4><hr>
         <p class="big">제단을 지키고, 먼저 100점을 모으세요.</p>
-        <ul><li>제단을 점령하고 있으면 <b>3초마다 1점</b></li><li>상대를 쓰러뜨리면 <b>1점</b></li><li>먼저 <b>100점</b>을 채운 팀이 승리</li><li>제한 시간 <b>5분</b>이 지나면 점수가 높은 팀 승리, 동점이면 그 순간 제단을 가진 팀 승리</li></ul></div>
+        <img class="pimg" src="cam-ots.webp" alt="경기 화면 · 위쪽 가운데 점수판, 뒤로 제단 크리스탈">
+        <ul><li>제단을 점령하고 있으면 <b>3초마다 1점</b>, 상대를 쓰러뜨리면 <b>1점</b></li><li>화면 위 점수판에 두 팀 점수와 남은 시간이 표시됩니다.</li><li>먼저 <b>100점</b>을 채운 팀이 승리합니다.</li><li>제한 시간 <b>5분</b>이 지나면 점수가 높은 팀이 이기고, 동점이면 그 순간 제단을 가진 팀이 이깁니다.</li></ul></div>
       <div class="pg"><span class="pn">PAGE 2</span><h4>제단 점령하기</h4><hr>
-        <ol><li>제단 3m 안으로 들어갑니다.</li><li><b>F</b>를 3초 동안 누르고 있으면 의식이 끝나고, 제단이 우리 팀 색으로 바뀝니다.</li><li>의식 중에 움직이거나 쏘거나 범위를 벗어나면 취소됩니다. 총에 맞는 것으로는 끊기지 않습니다.</li><li>두 팀이 함께 제단 안에 있으면 점수가 멈춥니다.</li></ol>
-        <p>의식하는 한 명은 무방비해지므로, 나머지가 주변에서 지켜 주는 것이 핵심입니다.</p></div>
+        <img class="pimg" src="altar-forest.webp" alt="맵 중앙의 제단 크리스탈" style="margin:0 0 10px">
+        <ol><li>맵 한가운데 크리스탈 제단 3m 안으로 들어갑니다.</li><li><b>F</b>를 3초 동안 누르고 있으면 의식이 끝나고, 제단이 우리 팀 색으로 바뀝니다.</li><li>움직이거나 쏘거나 범위를 벗어나면 의식이 취소됩니다. 총에 맞는 것으로는 끊기지 않습니다.</li><li>두 팀이 함께 제단 안에 있으면 점수가 멈춥니다.</li></ol></div>
     </div>
     <div class="spread">
       <div class="pg"><span class="pn">PAGE 3</span><h4>이름 짓기</h4><hr>
-        <p>처음 시작하면 마녀의 이름을 정합니다. 한글 · 영문 · 숫자로 2~10자까지 쓸 수 있고, 이 이름이 처치 알림과 결과 화면에 표시됩니다.</p>
+        <p>게임을 켜면 먼저 마녀의 이름을 정합니다. 한글 · 영문 · 숫자로 2~10자까지 쓸 수 있고, 이 이름이 처치 알림과 결과 화면에 나옵니다.</p>
         <img class="pimg" src="name.webp" alt="이름 짓기 화면"></div>
-      <div class="pg"><span class="pn">PAGE 4</span><h4>장비 등록</h4><hr>
-        <p>로비(마녀의 집)에서 <b>장비</b>를 눌러 들고 나갈 무기를 정합니다.</p>
-        <ul><li>주무기 탭에서 3자루, 보조무기 탭에서 권총을 장착 칸에 넣습니다.</li><li>무기에 마우스를 올리면 피해량 · 연사력 · 안정성 · 장탄수를 비교할 수 있습니다.</li><li><b>장착 완료</b>를 눌러야 저장됩니다.</li><li>마법 창에서는 마법 하나를 고릅니다. 기본은 점멸입니다.</li></ul>
-        <img class="pimg" src="equip.webp" alt="로비 장비창"></div>
+      <div class="pg"><span class="pn">PAGE 4</span><h4>로비 · 첫 플레이</h4><hr>
+        <p>이름을 정하면 마녀의 집 로비로 들어옵니다.</p>
+        <ol><li>처음에는 장착한 무기가 없습니다. 이 상태로 <b>플레이</b>를 누르면, 로비의 <b>장비</b> 버튼이 깜빡이며 무기부터 고르라고 알려 줍니다.</li><li>장비를 등록한 뒤 다시 <b>플레이</b>를 누르면 로딩을 거쳐 경기장으로 들어갑니다.</li><li><b>마법</b> 버튼도 처음 방문할 때 깜빡여, 기본 마법(점멸)을 바꿀 수 있다는 것을 알려 줍니다.</li></ol>
+        <img class="pimg" src="loading.webp" alt="경기장으로 들어가는 로딩 화면"></div>
     </div>
     <div class="spread">
-      <div class="pg"><span class="pn">PAGE 5</span><h4>플레이 시작</h4><hr>
-        <ol><li>로비에서 <b>플레이</b>를 누르면 로딩 후 경기장으로 들어갑니다.</li><li>경기 시작 전 카운트다운이 흐르는 동안 들고 나갈 주무기를 고릅니다.</li><li>스폰 지점에서 여러 갈래 길 중 하나를 골라 제단으로 향합니다.</li><li>쓰러지면 5초 뒤 다시 나오고, 기다리는 동안 주무기를 바꿀 수 있습니다.</li></ol></div>
-      <div class="pg"><span class="pn">PAGE 6</span><h4>무기 고르기</h4><hr>
-        <p>경기 중에도 <b>P</b>를 누르면 무기 창이 열립니다. 카드 번호는 로비에서 장착한 순서와 같습니다.</p>
-        <ul><li><b>소총</b> : 어느 거리에서나 무난한 기본 무기</li><li><b>샷건</b> : 가까운 거리에서 가장 강함</li><li><b>스나이퍼</b> : 먼 거리, 몸통 한 발로 쓰러뜨림</li><li><b>권총</b> : 주무기 탄이 떨어졌을 때 꺼내 드는 무기</li></ul>
+      <div class="pg"><span class="pn">PAGE 5</span><h4>장비 등록</h4><hr>
+        <ul><li><b>주무기</b> 탭에서 3자루, <b>보조무기</b> 탭에서 권총을 아래 장착 칸에 넣습니다.</li><li>무기에 마우스를 올리면 피해량 · 연사력 · 안정성 · 장탄수를 비교할 수 있습니다.</li><li><b>장착 완료</b>를 눌러야 저장됩니다. 저장하지 않고 나가려 하면 확인 창이 뜹니다.</li></ul>
+        <img class="pimg" src="equip.webp" alt="로비 장비창"></div>
+      <div class="pg"><span class="pn">PAGE 6</span><h4>경기 시작 · 무기 고르기</h4><hr>
+        <p>경기장에 들어가면 카운트다운이 흐르는 동안 들고 나갈 주무기를 고릅니다. 경기 중에도 <b>P</b>로 이 창을 다시 열 수 있고, 쓰러졌다 부활을 기다리는 동안에도 바꿀 수 있습니다.</p>
         <img class="pimg" src="loadout-ingame.webp" alt="경기 중 무기 창"></div>
     </div>
     <div class="spread">
       <div class="pg"><span class="pn">PAGE 7</span><h4>키보드</h4><hr>
         <div class="kb" id="kb"></div>
-        <div class="kinfo" id="kinfo"><b>키를 눌러 보세요</b>보라색 키에 마우스를 올리거나 누르면 설명이 나옵니다.</div></div>
+        <ul class="klist" id="klist"></ul></div>
       <div class="pg"><span class="pn">PAGE 8</span><h4>마우스 · 사격 세 단계</h4><hr>
-        <div class="mouse"><div><b>좌클릭</b><br>사격</div><div><b>우클릭 누르기</b><br>어깨 견착</div><div><b>우클릭 한 번</b><br>1인칭 조준경</div><div><b>휠</b><br>주무기 ↔ 권총</div></div>
-        <ul style="margin-top:12px"><li><b>그냥 쏘기</b> : 탄이 넓게 퍼짐. 가까운 적 견제용</li><li><b>견착</b> : 퍼짐이 줄고 이동이 느려짐</li><li><b>조준경</b> : 가장 정확하지만 가장 느림</li></ul>
-        <p>마법은 <b>L-SHIFT</b> : 점멸(5초) · 힐(12초) · 쉴드(12초) 중 장착한 하나</p></div>
+        <div class="mouse"><div><b>좌클릭</b><br>쏘기</div><div><b>우클릭 누르고 있기</b><br>어깨 너머 견착</div><div><b>우클릭 한 번</b><br>1인칭 조준경</div><div><b>휠</b><br>주무기 ↔ 권총</div></div>
+        <ul style="margin-top:12px"><li><b>그냥 쏘기</b> : 탄이 넓게 퍼집니다. 가까운 적을 견제할 때.</li><li><b>견착</b> : 퍼짐이 크게 줄고, 이동은 느려집니다.</li><li><b>조준경</b> : 가장 정확하지만 가장 느리게 움직입니다.</li></ul>
+        <p><b>L-SHIFT</b>로 장착한 마법을 씁니다. 점멸(5초) · 힐(12초) · 쉴드(12초) 중 하나입니다.</p></div>
     </div>
     <div class="spread">
       <div class="pg"><span class="pn">PAGE 9</span><h4>마녀의 저주</h4><hr>
@@ -237,7 +240,8 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
 
 <section class="chapter" id="level"><div class="wrap">
   <div class="ch-head"><span class="no">CHAPTER I</span><h2>레벨 디자인</h2><div class="orn"></div><p>스폰에서 나서는 순간부터 여러 갈래 길이 열리도록 설계했습니다. 어느 길을 고르느냐가 곧 전술이 됩니다.</p></div>
-  <figure><img src="level-route.webp" alt="스폰에서 여러 갈래로 갈라지는 출발 경로를 표시한 레벨 평면도"><figcaption>빨강 팀(왼쪽)과 보라 팀(오른쪽)의 출발 경로 · 중앙이 제단, 위아래 파란 구역이 높은 방, 주황이 계단, 보라 선이 단</figcaption></figure>
+  <figure><img src="level-plan.webp" alt="레벨 평면도" id="levelplan"><figcaption>레벨 평면도 · 양 끝이 두 팀의 스폰, 중앙이 제단, 위아래 파란 구역이 높은 방, 주황이 계단, 보라 선이 단</figcaption></figure>
+  <div class="gal g2"><figure><img src="arena-day.webp" alt="숲 협곡 아레나 전경 낮"><figcaption>아레나 전경 · 낮</figcaption></figure><figure><img src="arena-moon.webp" alt="숲 협곡 아레나 전경 만월"><figcaption>아레나 전경 · 만월 이벤트</figcaption></figure></div>
   <div class="two" style="margin-top:36px">
     <ul class="rules">
       <li><b>갈래 길</b>스폰 출구에서 위 · 가운데 · 아래로 길이 나뉘고, 그 길이 다시 갈라집니다. 한 길이 막혀도 다른 길로 돌아 들어갈 수 있습니다.</li>
@@ -282,13 +286,19 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
   </table></div>
   <p class="note">처음에는 우클릭 조준이 그냥 쏘는 것과 거의 차이가 없어 쓸 이유가 없었습니다. 그래서 단계마다 정확도와 기동성을 맞바꾸게 해, 조준이 선택이 되도록 바꿨습니다.</p>
   <div class="gal"><figure><img src="cam-ads.webp" alt="소총 1인칭 조준경"><figcaption>소총 · 1인칭 조준경</figcaption></figure><figure><img src="cam-ads-lean.webp" alt="조준경 상태에서 왼쪽으로 기울인 화면"><figcaption>조준경 + Q 기울이기</figcaption></figure><figure><img src="cam-ots.webp" alt="어깨 견착 시점"><figcaption>어깨 견착</figcaption></figure></div>
-  <details class="flow"><summary>무기 시스템 플로우</summary><div class="fl">
-    <div class="fr"><div class="fn"><b>로비 · 장비창</b>주무기 3자루, 권총 장착</div><div class="fa">→</div><div class="fn"><b>경기 시작 카운트다운</b>들고 나갈 주무기 선택</div><div class="fa">→</div><div class="fn"><b>교전</b>허리 사격 · 견착 · 조준경 중 선택</div></div>
+  <div class="gal g2"><figure><img src="model-shotgun.webp" alt="샷건 3D 모델"><figcaption>샷건 3D 모델</figcaption></figure><figure><img src="model-sniper.webp" alt="스나이퍼 3D 모델"><figcaption>스나이퍼 3D 모델</figcaption></figure></div>
+  <details class="flow" open><summary>발사 처리 플로우 · 입력부터 피격, 소멸까지</summary><div class="fl">
+    <div class="fr"><div class="fn"><b>좌클릭 입력</b></div><div class="fa">→</div><div class="fn" style="flex-grow:3"><b>발사 조건 검사</b>살아 있음 · 재장전 중 아님 · 탄창 1발 이상 · 연사 간격 지남 · 점멸 직후 0.25초 아님 · 무기 창 닫힘</div><div class="fa">→</div><div class="fn alt"><b>조건 실패</b>발사 안 함 · 탄창이 비었으면 자동 재장전</div></div>
+    <div class="fd">↓ 조건 통과</div>
+    <div class="fr"><div class="fn"><b>조준점 계산</b>화면 중앙에서 광선(최대 200m) · 사격 단계에 맞는 퍼짐 적용</div><div class="fa">→</div><div class="fn"><b>탄약 소모 · 반동</b>탄창 −1, 카메라 반동과 총 흔들림</div><div class="fa">→</div><div class="fn"><b>투사체 생성</b>총구에서 조준점 방향 · 샷건은 8발 동시</div></div>
     <div class="fd">↓</div>
-    <div class="fr"><div class="fn"><b>탄창이 빔</b></div><div class="fa">→</div><div class="fn alt"><b>안전할 때</b>R로 재장전</div><div class="fa">/</div><div class="fn alt"><b>적이 가까울 때</b>2 · 휠로 권총 전환</div></div>
+    <div class="fr"><div class="fn"><b>이동</b>매 프레임 앞으로 이동 · 눈에 보이는 탄</div><div class="fa">→</div><div class="fn"><b>충돌 검사</b>몸 판정(기울인 자세를 따라감) · 머리 판정 · 벽</div></div>
     <div class="fd">↓</div>
-    <div class="fr"><div class="fn"><b>쓰러짐</b></div><div class="fa">→</div><div class="fn"><b>부활 대기 (5초)</b>주무기 다시 선택 가능</div><div class="fa">→</div><div class="fn"><b>스폰</b>교전으로 복귀</div></div>
+    <div class="fbr"><div class="fn"><b>캐릭터 명중 → 피격 처리</b>쉴드가 있으면 먼저 흡수 → 남은 피해만큼 체력 감소 → 0이면 처치(점수 +1, 사망 연출, 5초 후 부활) · 히트마커 표시</div><div class="fn alt"><b>벽 명중</b>파편 효과</div><div class="fn alt"><b>아무것도 안 맞음</b>수명이 다하면 사라짐</div></div>
+    <div class="fd">↓</div>
+    <div class="fr"><div class="fn"><b>투사체 소멸</b></div></div>
   </div></details>
+  <p class="note" style="margin-top:14px">히트스캔(쏘는 순간 바로 판정)이 아니라 투사체 방식이라 탄이 날아가는 것이 눈에 보이고, 먼 거리에서는 움직이는 적을 조금 앞서 쏴야 합니다.</p>
 </div></section>
 
 <section class="chapter" id="inventory"><div class="wrap">
@@ -322,7 +332,7 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
     </tbody>
   </table></div>
   <p class="note">이펙트는 모두 캐릭터 윤곽 바깥이나 발밑에 두었습니다. 대전에서는 상대가 무엇을 하는지가 먼저 보여야 하기 때문입니다. 점멸을 기본으로 장착해 두어 처음 하는 사람도 바로 쓸 수 있게 했습니다.</p>
-  <div class="gal"><figure><img src="spells.webp" alt="마법 장착 화면"><figcaption>마법 장착 · 원형 슬롯</figcaption></figure><figure><img src="heal.webp" alt="힐 이펙트"><figcaption>힐 · 외곽 빛과 + 입자</figcaption></figure><figure><img src="shield.webp" alt="쉴드 이펙트"><figcaption>쉴드 · 투명 막과 발밑 마법진</figcaption></figure></div>
+  <div class="gal g2"><figure><img src="spells.webp" alt="마법 장착 화면"><figcaption>마법 장착 · 무기는 사각 카드, 마법은 원형 슬롯</figcaption></figure></div>
   <details class="flow"><summary>마법 시스템 플로우</summary><div class="fl">
     <div class="fr"><div class="fn"><b>로비 · 마법 창</b>3종 중 1개 장착 (기본 점멸)</div><div class="fa">→</div><div class="fn"><b>경기 중 L-SHIFT</b></div><div class="fa">→</div><div class="fn alt"><b>재사용 대기</b>HUD 아이콘에 남은 시간</div></div>
     <div class="fd">↓</div>
@@ -341,7 +351,7 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
       <li><b>버린 안</b>제단 안에 서 있기만 하면 점수를 주는 방식은, 제단에 붙어 있어야만 점수가 나서 주변을 지키는 플레이가 사라져 버렸습니다.</li>
       <li><b>제단</b>맵 중앙의 큰 크리스탈. 어디서나 보이는 기준점이자, 선 자세로도 몸을 숨길 수 있는 엄폐물입니다.</li>
     </ul>
-    <figure><img src="hero.webp" alt="제단 크리스탈"><figcaption>맵 중앙 제단 크리스탈</figcaption></figure>
+    <figure><img src="altar-forest.webp" alt="제단 크리스탈"><figcaption>맵 중앙 제단 크리스탈</figcaption></figure>
   </div>
   <details class="flow"><summary>점령 플로우</summary><div class="fl">
     <div class="fr"><div class="fn"><b>제단 3m 진입</b></div><div class="fa">→</div><div class="fn"><b>F 3초 의식</b>자동으로 앉음</div><div class="fa">→</div><div class="fn"><b>점령 완료</b>제단이 팀 색으로</div><div class="fa">→</div><div class="fn"><b>3초마다 1점</b></div></div>
@@ -351,7 +361,7 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
 </div></section>
 
 <section class="chapter" id="bot"><div class="wrap">
-  <div class="ch-head"><span class="no">CHAPTER VI</span><h2>봇 AI</h2><div class="orn"></div><p>매번 같은 자리로 움직이는 봇은 연습 상대가 되지 못합니다. 성격과 상황에 따라 판단이 달라지게 만들었습니다.</p></div>
+  <div class="ch-head"><span class="no">CHAPTER VI</span><h2>봇 AI</h2><div class="orn"></div><p>매번 같은 자리로 움직이는 봇은 연습 상대가 되지 못합니다. 성격과 상황에 따라 판단이 달라지게 만들었고, 3대3으로 시작해 지금은 5대5로 늘렸습니다.</p></div>
   <div class="tblw"><table class="tbl">
     <thead><tr><th>성격</th><th>반응</th><th>싸우는 방식</th></tr></thead>
     <tbody>
@@ -441,10 +451,16 @@ function lab(){document.getElementById('pno').textContent=(cur+1)+' / '+sp.lengt
 function go(n){if(n<0||n>=sp.length||n===cur)return;const old=sp[cur];old.classList.remove('on');old.classList.add(n>cur?'out-l':'out-r');setTimeout(()=>old.classList.remove('out-l','out-r'),600);cur=n;sp[cur].classList.add('on');lab()}
 lab();document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
 document.getElementById('book').addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
-const K={ESC:['ESC','설정 창을 엽니다. 효과음 크기와 마우스 감도를 바꿀 수 있습니다.'],'1':['1','주무기로 바꿉니다.'],'2':['2','권총으로 바꿉니다. 가까운 적 앞에서 탄이 떨어졌을 때 재장전보다 빠릅니다.'],TAB:['TAB','점수판을 봅니다.'],Q:['Q','상체를 왼쪽으로 기울입니다. 몸은 엄폐물 뒤에 둔 채 머리와 총만 내밉니다.'],W:['W · A · S · D','이동합니다.'],A:['W · A · S · D','이동합니다.'],S:['W · A · S · D','이동합니다.'],D:['W · A · S · D','이동합니다.'],E:['E','상체를 오른쪽으로 기울입니다.'],R:['R','재장전합니다.'],P:['P','경기 중 무기 창을 엽니다. 주무기와 권총을 바로 바꿀 수 있습니다.'],F:['F','제단 3m 안에서 3초 동안 누르면 점령 의식이 끝납니다. 움직이거나 쏘면 취소됩니다.'],'L-SHIFT':['L-SHIFT','장착한 마법(점멸 · 힐 · 쉴드)을 씁니다.'],C:['C · CTRL','앉습니다. 낮은 엄폐물 뒤에서 몸이 완전히 가려집니다.'],CTRL:['C · CTRL','앉습니다. 낮은 엄폐물 뒤에서 몸이 완전히 가려집니다.'],SPACE:['SPACE','점프합니다. 공중에서 한 번 더 누르면 2단 점프입니다.']};
+const G=[['이동',[['WASD','W A S D','이동'],['SPACE','SPACE','점프 · 공중에서 한 번 더'],['C','C / CTRL','앉기']]],
+['전투',[['R','R','재장전'],['12','1 / 2','주무기 / 권총'],['QE','Q / E','상체 기울이기']]],
+['마법 · 점령',[['LS','L-SHIFT','마법 쓰기'],['F','F','제단 점령 (3초)']]],
+['창',[['P','P','무기 창'],['TAB','TAB','점수판'],['ESC','ESC','설정']]]];
+const KEY={W:'WASD',A:'WASD',S:'WASD',D:'WASD',SPACE:'SPACE',C:'C',CTRL:'C',R:'R','1':'12','2':'12',Q:'QE',E:'QE','L-SHIFT':'LS',F:'F',P:'P',TAB:'TAB',ESC:'ESC'};
 const rows=[[['ESC'],['1'],['2'],['3'],['4'],['5'],['6'],['7'],['8'],['9'],['0']],[['TAB','w15'],['Q'],['W'],['E'],['R'],['T'],['Y'],['U'],['I'],['O'],['P']],[['CAPS','w15'],['A'],['S'],['D'],['F'],['G'],['H'],['J'],['K'],['L']],[['L-SHIFT','w2'],['Z'],['X'],['C'],['V'],['B'],['N'],['M']],[['CTRL','w15'],['ALT','w15'],['SPACE','sp']]];
-const kb=document.getElementById('kb'),info=document.getElementById('kinfo');
-rows.forEach(r=>{const row=document.createElement('div');row.className='kr';r.forEach(([k,c])=>{const el=document.createElement('div');el.className='k'+(c?' '+c:'');el.textContent=k;if(K[k]){el.classList.add('on');el.tabIndex=0;const show=()=>{document.querySelectorAll('.k.sel').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');info.innerHTML='<b>'+K[k][0]+'</b>'+K[k][1]};el.onmouseenter=show;el.onclick=show;el.onfocus=show}row.append(el)});kb.append(row)});
+const kb=document.getElementById('kb'),kl=document.getElementById('klist');
+function hl(id,on){document.querySelectorAll('[data-g="'+id+'"]').forEach(x=>x.classList.toggle('sel',on))}
+rows.forEach(r=>{const row=document.createElement('div');row.className='kr';r.forEach(([k,c])=>{const el=document.createElement('div');el.className='k'+(c?' '+c:'');el.textContent=k;const id=KEY[k];if(id){el.classList.add('on');el.dataset.g=id;el.onmouseenter=()=>hl(id,true);el.onmouseleave=()=>hl(id,false)}row.append(el)});kb.append(row)});
+G.forEach(([t,items])=>{const h=document.createElement('li');h.className='kh';h.textContent=t;kl.append(h);items.forEach(([id,k,d])=>{const li=document.createElement('li');li.dataset.g=id;li.innerHTML='<b>'+k+'</b><span>'+d+'</span>';li.onmouseenter=()=>hl(id,true);li.onmouseleave=()=>hl(id,false);kl.append(li)})});
 const marks=[...document.querySelectorAll('.marks a')];const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)marks.forEach(m=>m.classList.toggle('on',m.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});marks.forEach(m=>{const s=document.querySelector(m.getAttribute('href'));s&&io.observe(s)});
 </script>
 </body>
