@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#110d15">
-<meta name="description" content="김경태 · 마녀 슈터 — 레벨과 전투 시스템 기획, AI 팀 운영 과정">
-<title>마녀 슈터 | 김경태 게임 기획 포트폴리오</title>
+<meta name="description" content="김경태 · Witch Shooter — 레벨과 전투 시스템 기획, AI 팀 운영 과정">
+<title>Witch Shooter | 김경태 게임 기획 포트폴리오</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cinzel+Decorative:wght@700&family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -82,20 +82,19 @@ details.flow[open] summary:after{content:"접기 ▴"}
 .spread{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(90deg,#e6d6b2 0,#f3e8cf 46%,#c9b58b 50%,#f3e8cf 54%,#e6d6b2 100%);border-radius:6px;box-shadow:0 0 0 10px #3b2818,0 0 0 12px #c29a52,0 30px 60px rgba(0,0,0,.55);color:#2b1f14;opacity:0;visibility:hidden;}
 .spread.on{opacity:1;visibility:visible}
 .book{perspective:2600px}
-.book.closed .spread{visibility:hidden;opacity:0}
-.cover{position:absolute;top:0;bottom:0;left:50%;width:50%;z-index:6;transform-style:preserve-3d;transform-origin:left center;transition:transform 1.8s cubic-bezier(.45,.05,.25,1),left .5s ease;cursor:pointer}
+.book.closed .spread{visibility:hidden;opacity:0}.book.half .spread.on{clip-path:inset(-40px -40px -80px 50%)}
+.cover{position:absolute;top:0;bottom:0;left:50%;width:50%;z-index:6;transform-style:preserve-3d;transform-origin:left center;transition:transform 1.8s cubic-bezier(.45,.05,.25,1);cursor:pointer}
 .cover.open{transform:rotateY(-180deg)}
 .cover>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:0 8px 8px 0}
 .cv-front{background:radial-gradient(circle at 50% 40%,#5a2e6e,#2a1236 70%);box-shadow:0 0 0 10px #3b2818,0 0 0 12px #c29a52,0 30px 60px rgba(0,0,0,.6);display:grid;place-items:center}
 .cv-frame{width:78%;height:82%;border:2px solid #c9a25a;outline:1px solid rgba(201,162,90,.4);outline-offset:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#efe3c7;text-align:center}
 .cv-k{font:700 12px Cinzel,serif;letter-spacing:.4em;color:#c9a25a}
-.cv-frame b{font:700 clamp(28px,3.4vw,44px) "Noto Serif KR",serif}
-.cv-s{font:600 18px "Noto Serif KR",serif;color:#e7c983}
+.cv-frame b{font:700 clamp(28px,3.4vw,44px) Cinzel,serif;letter-spacing:.04em}
+.cv-s{font:italic 600 17px Cinzel,serif;color:#e7c983;letter-spacing:.08em}
 .cv-o{color:#c9a25a;font-size:22px;margin:8px 0}
 .cv-hint{font-size:13px;color:#b9a3c9;animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.35}}
 .cv-back{transform:rotateY(180deg);background:linear-gradient(270deg,#d9c79f,#f3e8cf 12%,#e6d6b2);border-radius:6px 0 0 6px!important;overflow:hidden;color:#2b1f14}.cv-back>.pg{height:100%}
-.book.closed .cover{left:25%}
 .cover.gone{visibility:hidden}
 @media(max-width:900px){.cover{display:none}.book.closed .spread.on{visibility:visible;opacity:1}}
 .combo{margin-top:34px}.combo h3{margin-bottom:12px}.cb-in{display:grid;grid-template-columns:1fr 34px 1.9fr;gap:14px;align-items:center}
@@ -200,7 +199,7 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
   <img src="hero.webp" alt="제단 크리스탈 앞에서 몸을 기울여 조준하는 고양이 마녀">
   <div class="wrap">
     <p class="kicker">GAME DESIGN PORTFOLIO · KIM KYUNGTAE</p>
-    <h1>Witch Shooter<small>마녀 슈터 · TPS 점령전</small></h1>
+    <h1>Witch Shooter<small>TPS 점령전</small></h1>
     <p>고양이 마녀들이 마력을 담은 총으로 싸우는 팀 슈터입니다. 레벨과 전투 규칙은 제가 설계하고, AI 여러 개를 한 팀으로 묶어 구현과 검증을 맡겼습니다.</p>
     <div class="btns">
       <a class="btn gold" href="#video" aria-disabled="true">▶ 플레이 영상 <span class="tag">준비 중</span></a>
@@ -231,7 +230,7 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
   <div class="ch-head"><span class="no">MANUAL</span><h2>사용설명서</h2><div class="orn"></div><p>세계관부터 첫 판을 시작하기까지, 마법서를 넘기듯 읽어 보세요.</p></div>
   <div class="book closed" id="book" tabindex="0">
     <div class="cover" id="cover" role="button" tabindex="0" aria-label="사용설명서 펼치기">
-      <div class="cv-front"><div class="cv-frame"><span class="cv-k">GRIMOIRE</span><b>마녀 슈터</b><span class="cv-s">사용설명서</span><span class="cv-o">✦</span><span class="cv-hint">눌러서 펼치기</span></div></div>
+      <div class="cv-front"><div class="cv-frame"><span class="cv-k">GRIMOIRE</span><b>Witch Shooter</b><span class="cv-s">The Player's Grimoire</span><span class="cv-o">✦</span><span class="cv-hint">Click to open</span></div></div>
       <div class="cv-back"></div>
     </div>
     <div class="spread on">
@@ -481,7 +480,7 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
 <section class="chapter" id="model"><div class="wrap">
   <div class="ch-head"><span class="no">CHAPTER VIII</span><h2>3D 모델</h2><div class="orn"></div><p>게임에 들어간 캐릭터와 지형 모델입니다. 무기 4종 모델은 II 무기 장에 있습니다.</p></div>
   <h3>마녀 캐릭터</h3>
-  <div class="turn"><figure><img src="model-witch-front.webp" alt="마녀 캐릭터 앞"><figcaption>앞</figcaption></figure><figure><img src="model-witch-side.webp" alt="마녀 캐릭터 옆"><figcaption>옆</figcaption></figure><figure><img src="model-witch-back.webp" alt="마녀 캐릭터 뒤"><figcaption>뒤</figcaption></figure></div>
+  <div class="fin"><div class="ph" style="aspect-ratio:16/5">무기를 들지 않은 앞 · 옆 · 뒤 모델 캡처 준비 중</div></div>
   <h3 style="margin-top:34px">바위 6종 · 경량화</h3>
   <p class="note" style="margin-top:0">숲 아레나 지형에 쓰는 바위입니다. 고해상도 원본을 그대로 쓰면 맵 전체가 무거워져서, 한 개당 폴리곤을 3,200~4,200개 수준으로 줄였습니다.</p>
   <figure class="rocks"><img src="model-rocks-a.webp" alt="직벽 절벽, 계단 바위, 뾰족 바위"><figcaption><span>직벽 절벽 · 4,200</span><span>계단 바위 · 4,199</span><span>뾰족 바위 · 3,600</span></figcaption></figure>
@@ -554,8 +553,14 @@ function go(n){if(busy||n<0||n>=sp.length||n===cur)return;
  requestAnimationFrame(()=>requestAnimationFrame(()=>leaf.classList.add('turn')));
  setTimeout(()=>{cur=n;sp[cur].classList.add('on');base.remove();leaf.remove();busy=false;lab()},1450)}
 const cover=document.getElementById('cover');
-function openBook(){if(!book.classList.contains('closed')||busy)return;busy=true;book.classList.remove('closed');setTimeout(()=>cover.classList.add('open'),520);setTimeout(()=>{cover.classList.add('gone');busy=false},2400)}
-function closeBook(){if(busy)return;const shut=()=>{busy=true;cover.classList.remove('gone');requestAnimationFrame(()=>requestAnimationFrame(()=>cover.classList.remove('open')));setTimeout(()=>{book.classList.add('closed');setTimeout(()=>{busy=false},520)},1850)};if(cur!==0){go(0);setTimeout(shut,1500)}else shut()}
+const narrow=()=>matchMedia('(max-width:900px)').matches;
+function openBook(){if(!book.classList.contains('closed')||busy)return;if(narrow()){book.classList.remove('closed');return}busy=true;
+ book.classList.add('half');book.classList.remove('closed');requestAnimationFrame(()=>requestAnimationFrame(()=>cover.classList.add('open')));
+ setTimeout(()=>{book.classList.remove('half');cover.classList.add('gone');busy=false},1850)}
+function closeBook(){if(busy)return;if(narrow()){go(0);return}
+ const shut=()=>{busy=true;book.classList.add('half');cover.classList.remove('gone');requestAnimationFrame(()=>requestAnimationFrame(()=>cover.classList.remove('open')));
+  setTimeout(()=>{book.classList.add('closed');book.classList.remove('half');busy=false},1850)};
+ if(cur!==0){go(0);setTimeout(shut,1500)}else shut()}
 document.querySelector('.cv-back').append(sp[0].querySelector('.pg').cloneNode(true));
 cover.onclick=openBook;cover.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')openBook()};
 lab();document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>{if(book.classList.contains('closed')){openBook();return}cur===sp.length-1?closeBook():go(cur+1)};
