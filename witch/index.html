@@ -82,7 +82,7 @@ details.flow[open] summary:after{content:"접기 ▴"}
 .spread{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(90deg,#e6d6b2 0,#f3e8cf 46%,#c9b58b 50%,#f3e8cf 54%,#e6d6b2 100%);border-radius:6px;box-shadow:0 0 0 10px #3b2818,0 0 0 12px #c29a52,0 30px 60px rgba(0,0,0,.55);color:#2b1f14;opacity:0;visibility:hidden;}
 .spread.on{opacity:1;visibility:visible}
 .book{perspective:2600px}
-.book.closed .spread{visibility:hidden;opacity:0}.book.half .spread.on{clip-path:inset(-40px -40px -80px 50%)}
+.book.closed .spread{visibility:hidden;opacity:0}.book{transition:transform 1.8s cubic-bezier(.45,.05,.25,1)}.book.closed,.book.shift{transform:translateX(-25%)}.book.half .spread.on{clip-path:inset(-40px -40px -80px 50%)}
 .cover{position:absolute;top:0;bottom:0;left:50%;width:50%;z-index:6;transform-style:preserve-3d;transform-origin:left center;transition:transform 1.8s cubic-bezier(.45,.05,.25,1);cursor:pointer}
 .cover.open{transform:rotateY(-180deg)}
 .cover>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:0 8px 8px 0}
@@ -96,7 +96,7 @@ details.flow[open] summary:after{content:"접기 ▴"}
 @keyframes blink{50%{opacity:.35}}
 .cv-back{transform:rotateY(180deg);background:linear-gradient(270deg,#d9c79f,#f3e8cf 12%,#e6d6b2);border-radius:6px 0 0 6px!important;overflow:hidden;color:#2b1f14}.cv-back>.pg{height:100%}.cover>.cv-back{box-shadow:0 0 0 10px #3b2818,0 0 0 12px #c29a52,0 30px 60px rgba(0,0,0,.55);clip-path:inset(-14px 0 -90px -80px)}
 .cover.gone{visibility:hidden}
-@media(max-width:900px){.cover{display:none}.book.closed .spread.on{visibility:visible;opacity:1}}
+@media(max-width:900px){.book.closed,.book.shift{transform:none}.cover{display:none}.book.closed .spread.on{visibility:visible;opacity:1}}
 .combo{margin-top:34px}.combo h3{margin-bottom:12px}.cb-in{display:grid;grid-template-columns:1fr 34px 1.9fr;gap:14px;align-items:center}
 .cparts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cparts figure{background:radial-gradient(circle at 50% 40%,#3a3a42,#1d1b22);border:1px solid var(--line2);border-radius:8px;padding:10px;margin:0;display:flex;flex-direction:column;justify-content:center}
 .cparts img{border:0;box-shadow:none;background:none;max-height:80px;object-fit:contain;margin:0 auto;width:auto;max-width:100%}.cparts figcaption{text-align:center;font-size:12px}
@@ -561,8 +561,8 @@ function openBook(){if(!book.classList.contains('closed')||busy)return;if(narrow
  book.classList.add('half');book.classList.remove('closed');requestAnimationFrame(()=>requestAnimationFrame(()=>cover.classList.add('open')));
  setTimeout(()=>{book.classList.remove('half');cover.classList.add('gone');busy=false},1850)}
 function closeBook(){if(busy)return;if(narrow()){go(0);return}
- const shut=()=>{busy=true;book.classList.add('half');cover.classList.remove('gone');requestAnimationFrame(()=>requestAnimationFrame(()=>cover.classList.remove('open')));
-  setTimeout(()=>{book.classList.add('closed');book.classList.remove('half');busy=false},1850)};
+ const shut=()=>{busy=true;book.classList.add('half','shift');cover.classList.remove('gone');requestAnimationFrame(()=>requestAnimationFrame(()=>cover.classList.remove('open')));
+  setTimeout(()=>{book.classList.add('closed');book.classList.remove('half','shift');busy=false},1850)};
  if(cur!==0){go(0);setTimeout(shut,1500)}else shut()}
 document.querySelector('.cv-back').append(sp[0].querySelector('.pg').cloneNode(true));
 cover.onclick=openBook;cover.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')openBook()};
