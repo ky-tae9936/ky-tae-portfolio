@@ -82,15 +82,31 @@ details.flow[open] summary:after{content:"접기 ▴"}
 .spread{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(90deg,#e6d6b2 0,#f3e8cf 46%,#c9b58b 50%,#f3e8cf 54%,#e6d6b2 100%);border-radius:6px;box-shadow:0 0 0 10px #3b2818,0 0 0 12px #c29a52,0 30px 60px rgba(0,0,0,.55);color:#2b1f14;opacity:0;visibility:hidden;}
 .spread.on{opacity:1;visibility:visible}
 .book{perspective:2600px}
+.book.closed .spread{visibility:hidden;opacity:0}
+.cover{position:absolute;top:0;bottom:0;left:50%;width:50%;z-index:6;transform-style:preserve-3d;transform-origin:left center;transition:transform 1.8s cubic-bezier(.45,.05,.25,1);cursor:pointer}
+.cover.open{transform:rotateY(-180deg)}
+.cover>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:0 8px 8px 0}
+.cv-front{background:radial-gradient(circle at 50% 40%,#5a2e6e,#2a1236 70%);box-shadow:0 0 0 10px #3b2818,0 0 0 12px #c29a52,0 30px 60px rgba(0,0,0,.6);display:grid;place-items:center}
+.cv-frame{width:78%;height:82%;border:2px solid #c9a25a;outline:1px solid rgba(201,162,90,.4);outline-offset:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#efe3c7;text-align:center}
+.cv-k{font:700 12px Cinzel,serif;letter-spacing:.4em;color:#c9a25a}
+.cv-frame b{font:700 clamp(28px,3.4vw,44px) "Noto Serif KR",serif}
+.cv-s{font:600 18px "Noto Serif KR",serif;color:#e7c983}
+.cv-o{color:#c9a25a;font-size:22px;margin:8px 0}
+.cv-hint{font-size:13px;color:#b9a3c9;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.35}}
+.cv-back{transform:rotateY(180deg);background:linear-gradient(90deg,#2a1236,#3d1d4d);border-radius:8px 0 0 8px!important}
+.book.closed .cover{left:25%}
+.book.opening .cover{left:50%}
+@media(max-width:900px){.cover{display:none}.book.closed .spread.on{visibility:visible;opacity:1}}
 .flipbase{z-index:1}
-.leaf{position:absolute;top:0;bottom:0;width:50%;z-index:3;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.45,.05,.3,1)}
+.leaf{position:absolute;top:0;bottom:0;width:50%;z-index:3;transform-style:preserve-3d;transition:transform 1.4s cubic-bezier(.4,.05,.25,1)}
 .leaf.r{left:50%;transform-origin:left center}.leaf.l{left:0;transform-origin:right center}
 .leaf.r.turn{transform:rotateY(-180deg)}.leaf.l.turn{transform:rotateY(180deg)}
 .leaf .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#f1e5c9;overflow:hidden}
 .leaf .back{transform:rotateY(180deg)}
 .leaf.r .front{background:linear-gradient(90deg,#d9c79f,#f3e8cf 12%,#e6d6b2);border-radius:0 6px 6px 0}.leaf.r .back{background:linear-gradient(270deg,#d9c79f,#f3e8cf 12%,#e6d6b2);border-radius:6px 0 0 6px}
 .leaf.l .front{background:linear-gradient(270deg,#d9c79f,#f3e8cf 12%,#e6d6b2);border-radius:6px 0 0 6px}.leaf.l .back{background:linear-gradient(90deg,#d9c79f,#f3e8cf 12%,#e6d6b2);border-radius:0 6px 6px 0}
-.leaf .face:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.0),rgba(0,0,0,.12));opacity:0;transition:opacity .85s}
+.leaf .face:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.0),rgba(0,0,0,.12));opacity:0;transition:opacity 1.4s}
 .leaf.turn .face:after{opacity:1}
 .flipbase .face,.leaf .face{display:block}.flipbase>.face{position:relative;overflow:hidden;background:none}.leaf{color:#2b1f14}
 
@@ -123,7 +139,7 @@ details.flow[open] summary:after{content:"접기 ▴"}
 .g-move{background:#3f5f93}.g-fight{background:#9a3f3a}.g-magic{background:#9a7428}.g-ui{background:#5a5560}
 .k.on.g-move{background:#3f5f93;border-color:#2a3f63}.k.on.g-fight{background:#9a3f3a;border-color:#6a2a27}.k.on.g-magic{background:#9a7428;border-color:#6a4f1a}.k.on.g-ui{background:#5a5560;border-color:#3a363f}
 .kleg{display:flex;gap:12px;margin-top:14px;font-size:13px}.kleg span{color:#fff;padding:2px 10px;border-radius:99px}
-.car{position:relative;margin-top:8px}.car .sl{display:none;margin:0}.car .sl.on{display:block}.car .sl img{border:1px solid #b99c63;cursor:zoom-in}.car figcaption{color:#5a4630;font-size:13px}.car .cb{position:absolute;top:38%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid #8b6a36;background:rgba(43,31,20,.8);color:#f3e8cf;font-size:20px;cursor:pointer}.car .prev{left:8px}.car .ph{aspect-ratio:16/9;max-height:210px;width:100%;display:grid;place-items:center;border:1px dashed #b99c63;border-radius:4px;color:#8b6a36;font-weight:700;background:rgba(255,255,255,.3)}.car .sl img{width:100%;max-height:210px;object-fit:cover}.car.dark figcaption{color:var(--dim)}.car.dark .cb{top:45%;width:46px;height:46px;font-size:26px;border-color:var(--gold)}.car.dark .sl img{border-color:var(--line2)}.car .next{right:8px}
+.car{position:relative;margin-top:8px}.car .sl{display:none;margin:0}.car .sl.on{display:block}.car .sl img{border:1px solid #b99c63;cursor:zoom-in}.car figcaption{color:#5a4630;font-size:13px}.car .cb{position:absolute;top:38%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid #8b6a36;background:rgba(43,31,20,.8);color:#f3e8cf;font-size:20px;cursor:pointer}.car .prev{left:8px}.car .ph{aspect-ratio:16/9;max-height:210px;width:100%;display:grid;place-items:center;border:1px dashed #b99c63;border-radius:4px;color:#8b6a36;font-weight:700;background:rgba(255,255,255,.3)}.car .sl img{width:100%;max-height:210px;object-fit:cover}.car.dark figcaption{color:var(--dim)}.car.dark .cb{top:45%;width:46px;height:46px;font-size:26px;border-color:var(--gold)}.car.dark .sl img{border-color:var(--line2);max-height:none;object-fit:contain}.car .next{right:8px}
 .mouse{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
 .mouse div{border:1px solid #b99c63;border-radius:6px;padding:8px 10px;background:rgba(255,255,255,.3);font-size:14px}
 .guns{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.guns figure{background:radial-gradient(circle at 50% 45%,#2c2433,#17121c);border:1px solid var(--line2);border-radius:8px;padding:18px 12px 10px}.guns img{border:0;box-shadow:none;background:none;height:120px;object-fit:contain}.guns figcaption{text-align:center;color:var(--parch);font-weight:700}
@@ -200,7 +216,11 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
 
 <section class="chapter" id="manual"><div class="wrap">
   <div class="ch-head"><span class="no">MANUAL</span><h2>사용설명서</h2><div class="orn"></div><p>세계관부터 첫 판을 시작하기까지, 마법서를 넘기듯 읽어 보세요.</p></div>
-  <div class="book" id="book" tabindex="0">
+  <div class="book closed" id="book" tabindex="0">
+    <div class="cover" id="cover" role="button" tabindex="0" aria-label="사용설명서 펼치기">
+      <div class="cv-front"><div class="cv-frame"><span class="cv-k">GRIMOIRE</span><b>마녀 슈터</b><span class="cv-s">사용설명서</span><span class="cv-o">✦</span><span class="cv-hint">눌러서 펼치기</span></div></div>
+      <div class="cv-back"></div>
+    </div>
     <div class="spread on">
       <div class="pg story"><span class="pn">PROLOGUE</span><h4>마탄의 마녀들</h4><hr>
         <p class="drop">오래전 숲의 마녀들은 주문을 외우지 않게 되었습니다. 길고 느린 주문 대신, 마력을 작은 탄환에 눌러 담아 총으로 쏘는 법을 익혔기 때문입니다. 사람들은 그 탄환을 <b>마탄(魔彈)</b>이라 불렀습니다.</p>
@@ -520,8 +540,11 @@ function go(n){if(busy||n<0||n>=sp.length||n===cur)return;
  const fr=face(fwd?A[1]:A[0]);fr.classList.add('front');const bk=face(fwd?B[0]:B[1]);bk.classList.add('back');leaf.append(fr,bk);
  book.append(base,leaf);sp[cur].classList.remove('on');
  requestAnimationFrame(()=>requestAnimationFrame(()=>leaf.classList.add('turn')));
- setTimeout(()=>{cur=n;sp[cur].classList.add('on');base.remove();leaf.remove();busy=false;lab()},900)}
-lab();document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+ setTimeout(()=>{cur=n;sp[cur].classList.add('on');base.remove();leaf.remove();busy=false;lab()},1450)}
+const cover=document.getElementById('cover');
+function openBook(){if(!book.classList.contains('closed'))return;cover.style.left='50%';book.classList.remove('closed');requestAnimationFrame(()=>requestAnimationFrame(()=>cover.classList.add('open')));setTimeout(()=>cover.remove(),1850)}
+cover.onclick=openBook;cover.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')openBook()};
+lab();document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>{if(book.classList.contains('closed')){openBook();return}go(cur+1)};
 document.getElementById('book').addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
 const G=[['이동','g-move',[['WASD',['W','A','S','D'],'이동'],['SPACE',['SPACE'],'점프 · 공중에서 한 번 더 누르면 2단 점프'],['C',['C','CTRL'],'앉기 · 낮은 엄폐물 뒤에서 몸이 다 가려짐']]],
 ['전투','g-fight',[['R',['R'],'재장전'],['12',['1','2'],'주무기 · 권총으로 바꾸기'],['QE',['Q','E'],'상체 기울이기 · 몸을 숨긴 채 옆으로 내밀어 쏘기']]],
