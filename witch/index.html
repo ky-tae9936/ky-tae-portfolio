@@ -260,7 +260,7 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
       <div class="pg"><span class="pn">PAGE 4</span><h4>로비 · 첫 플레이</h4><hr>
         <p>이름을 정하면 마녀의 집 로비로 들어옵니다.</p>
         <ol><li>처음에는 장착한 무기가 없습니다. 이 상태로 <b>플레이</b>를 누르면, 로비의 <b>장비</b> 버튼이 깜빡이며 무기부터 고르라고 알려 줍니다.</li><li>장비를 등록한 뒤 다시 <b>플레이</b>를 누르면 로딩을 거쳐 경기장으로 들어갑니다.</li><li><b>마법</b> 버튼도 처음 방문할 때 깜빡여, 기본 마법(점멸)을 바꿀 수 있다는 것을 알려 줍니다.</li></ol>
-        <div class="ph">로비 화면 캡처 준비 중</div></div>
+        <img class="pimg" src="lobby.webp" alt="메인 로비 화면"></div>
     </div>
     <div class="spread">
       <div class="pg"><span class="pn">PAGE 5</span><h4>장비 등록</h4><hr>
@@ -390,7 +390,7 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
       <li><b>모양으로 구분</b>무기는 사각 카드, 마법은 원형 슬롯으로 만들어 보기만 해도 구분됩니다.</li>
     </ul>
   </div>
-  <div class="gal g2"><figure><img src="equip.webp" alt="로비 장비창"><figcaption>로비 장비창</figcaption></figure><figure><img src="equip-tooltip.webp" alt="무기 수치 툴팁"><figcaption>무기에 마우스를 올리면 피해량 · 연사력 · 안정성 · 장탄수 비교</figcaption></figure></div>
+  <div class="gal"><figure><img src="equip.webp" alt="로비 장비창"><figcaption>로비 장비창</figcaption></figure><figure><img src="equip-tooltip.webp" alt="무기 수치 툴팁"><figcaption>무기에 마우스를 올리면 피해량 · 연사력 · 안정성 · 장탄수 비교</figcaption></figure><figure><img src="equip-unsaved.webp" alt="미저장 이탈 확인 창" style="object-fit:contain;background:#18141e;padding:12px"><figcaption>저장하지 않고 나가려 할 때 뜨는 확인 창</figcaption></figure></div>
   <details class="flow"><summary>인벤토리 · 장비창 플로우</summary><div class="fl">
     <div class="fr"><div class="fn"><b>로비</b>장비 버튼</div><div class="fa">→</div><div class="fn"><b>탭 선택</b>주무기 · 보조무기</div><div class="fa">→</div><div class="fn"><b>무기 카드</b>마우스 올리면 수치 비교</div><div class="fa">→</div><div class="fn"><b>장착 칸 지정</b>겹치면 자리 맞바꿈</div></div>
     <div class="fd">↓</div>
@@ -468,10 +468,10 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
   <div class="combo"><h3>경기 중 HUD</h3><div class="cb-in"><div class="cparts"><figure><img src="ui-score.webp" alt="점수판"><figcaption>점수판</figcaption></figure><figure><img src="ui-portrait.webp" alt="캐릭터 아이콘 · 마름모 틀"><figcaption>캐릭터 아이콘 · 마름모 틀</figcaption></figure><figure><img src="ui-hp.webp" alt="체력바"><figcaption>체력바</figcaption></figure><figure><img src="ui-skillframe.webp" alt="마법 슬롯"><figcaption>마법 슬롯</figcaption></figure><figure><img src="ui-ammo.webp" alt="무기 · 탄약 패널"><figcaption>무기 · 탄약 패널</figcaption></figure><figure><img src="ui-countdown.webp" alt="이벤트 배너 문장"><figcaption>이벤트 배너 문장</figcaption></figure></div><div class="carrow">→</div><figure class="fin"><img src="hero.webp" alt="경기 중 HUD"><figcaption>완성 · 경기 중 화면</figcaption></figure></div></div>
 <div class="combo"><h3>장비 창</h3><div class="cb-in"><div class="cparts"><figure><div class="icons"><img src="ui-card.webp" alt="기본"><img src="ui-card-sel.webp" alt="선택"><img src="ui-card-lock.webp" alt="잠김"></div><figcaption>무기 카드 · 기본 · 선택 · 잠김</figcaption></figure></div><div class="carrow">→</div><figure class="fin"><img src="equip.webp" alt="장비 창"><figcaption>완성 · 장비 창</figcaption></figure></div></div>
 <div class="combo"><h3>로딩</h3><div class="cb-in"><div class="cparts"><figure><img src="ui-gauge.webp" alt="로딩 게이지 틀"><figcaption>로딩 게이지 틀</figcaption></figure></div><div class="carrow">→</div><figure class="fin"><img src="ui-loading.webp" alt="로딩"><figcaption>완성 · 로딩 화면</figcaption></figure></div></div>
-<div class="combo"><h3>설정 (ESC)</h3><div class="cb-in"><div class="cparts"><p class="none">별도 파츠 없이 공통 틀과 버튼으로 구성</p></div><div class="carrow">→</div><figure class="fin"><img src="ui-settings.webp" alt="설정 (ESC)"><figcaption>완성 · 설정 창</figcaption></figure></div></div>
-<div class="combo"><h3>로비</h3><div class="cb-in"><div class="cparts"><figure><img src="ui-nameplate.webp" alt="이름판"><figcaption>이름판</figcaption></figure><figure><img src="ui-start.webp" alt="시작 버튼"><figcaption>시작 버튼</figcaption></figure></div><div class="carrow">→</div><div class="fin"><div class="ph">로비 화면 캡처 준비 중</div></div></div></div>
-<div class="combo"><h3>점수판 (TAB)</h3><div class="cb-in"><div class="cparts"><p class="none">별도 파츠 없이 공통 틀과 버튼으로 구성</p></div><div class="carrow">→</div><div class="fin"><div class="ph">TAB 점수판 캡처 준비 중</div></div></div></div>
-<div class="combo"><h3>경기 결과</h3><div class="cb-in"><div class="cparts"><figure><img src="ui-result.webp" alt="결과 배너"><figcaption>결과 배너</figcaption></figure><figure><img src="ui-killboard.webp" alt="처치 기록판"><figcaption>처치 기록판</figcaption></figure></div><div class="carrow">→</div><div class="fin"><div class="ph">경기 결과 화면 캡처 준비 중</div></div></div></div>
+<div class="combo"><h3>설정 (ESC)</h3><div class="cb-in"><div class="cparts"><p class="none">별도 파츠 없이 공통 틀과 버튼으로 구성</p></div><div class="carrow">→</div><figure class="fin"><img src="ui-settings.webp" alt="설정 (ESC)" style="object-fit:contain;background:radial-gradient(circle at 50% 45%,#282230,#141119);padding:16px"><figcaption>완성 · 설정 창</figcaption></figure></div></div>
+<div class="combo"><h3>로비</h3><div class="cb-in"><div class="cparts"><figure><img src="ui-nameplate.webp" alt="이름판"><figcaption>이름판</figcaption></figure><figure><img src="ui-start.webp" alt="시작 버튼"><figcaption>시작 버튼</figcaption></figure></div><div class="carrow">→</div><figure class="fin"><img src="lobby.webp" alt="로비 화면"><figcaption>완성 · 로비 화면</figcaption></figure></div></div>
+<div class="combo"><h3>점수판 (TAB)</h3><div class="cb-in"><div class="cparts"><p class="none">별도 파츠 없이 공통 틀과 버튼으로 구성</p></div><div class="carrow">→</div><figure class="fin"><img src="ui-scoreboard.webp" alt="점수판 (TAB)" style="object-fit:contain;background:radial-gradient(circle at 50% 45%,#282230,#141119);padding:16px"><figcaption>완성 · 점수판 (TAB)</figcaption></figure></div></div>
+<div class="combo"><h3>경기 결과</h3><div class="cb-in"><div class="cparts"><figure><img src="ui-result.webp" alt="결과 배너"><figcaption>결과 배너</figcaption></figure><figure><img src="ui-killboard.webp" alt="처치 기록판"><figcaption>처치 기록판</figcaption></figure></div><div class="carrow">→</div><figure class="fin"><img src="ui-result-screen.webp" alt="경기 결과 화면" style="object-fit:contain;background:radial-gradient(circle at 50% 45%,#282230,#141119);padding:16px"><figcaption>완성 · 경기 결과 화면</figcaption></figure></div></div>
   <ul class="rules" style="margin-top:30px">
     <li><b>색 규칙</b>HUD 기본은 흰색 한 가지. 저체력 경고만 빨강을 쓰고, 팀 색은 점수판과 처치 알림에만 씁니다.</li>
     <li><b>모양으로 구분</b>무기는 사각 카드, 마법은 원형 슬롯으로 만들어 로비와 HUD 어디서나 같은 모양으로 보이게 했습니다.</li>
