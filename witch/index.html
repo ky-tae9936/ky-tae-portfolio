@@ -386,24 +386,24 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
 <section class="chapter" id="weapon"><div class="wrap">
   <div class="ch-head"><span class="no">CHAPTER II</span><h2>무기 시스템</h2><div class="orn"></div><p>무기마다 이기는 거리와 지는 거리를 나눴습니다. 주무기 세 종류는 담당 거리가 겹치지 않고, 권총은 주무기의 빈틈을 메웁니다.</p></div>
   <div class="tblw"><table class="tbl">
-    <thead><tr><th>무기</th><th>담당 거리</th><th>핵심 수치</th><th>설계 이유</th></tr></thead>
+    <thead><tr><th>무기</th><th>담당 거리</th><th>핵심 수치</th><th>설계 의도</th></tr></thead>
     <tbody>
-      <tr><td>소총</td><td>중거리</td><td class="num">피해 15.5 · 초당 9발 · 탄창 30</td><td>어느 거리에서나 쓸 수 있는 기본 무기. 정조준으로 중 · 원거리 정밀 사격까지 맡습니다.</td></tr>
-      <tr><td>샷건</td><td>근거리</td><td class="num">펠릿 16 × 8발 · 퍼짐 3.0° · 유효 7.5m</td><td>테스트에서 가까운 거리에서도 소총에 밀려, 피해와 집탄을 올리고 유효 사거리를 늘렸습니다.</td></tr>
-      <tr><td>스나이퍼</td><td>원거리</td><td class="num">몸통 피해 100 · 재장전 1.95초</td><td>쉴드가 없는 적은 몸통 한 발로 쓰러지고, 쉴드를 쓴 적은 살아남도록 맞춰 마법과의 상성을 만들었습니다.</td></tr>
-      <tr><td>권총 (보조)</td><td>근거리 마무리</td><td class="num">피해 15 · 초당 6발 · 재장전 1.5초</td><td>주무기 탄이 떨어졌을 때 재장전보다 빠르게 싸움을 이어 가는 용도입니다.</td></tr>
+      <tr><td>소총</td><td>중거리</td><td class="num">피해 13 (헤드 2×) · 초당 9발 · 탄창 30</td><td>전천후 기본 무기. 30m 이후 원거리 감쇠를 두어 스나이퍼 영역과 분리했습니다.</td></tr>
+      <tr><td>샷건</td><td>근거리</td><td class="num">피해 9.5 × 8발 · 퍼짐 3.6° · 유효 6.5m</td><td>근거리 돌파 및 제단·수로 기습에 특화. 초근접에서 1~2발 처치가 가능합니다.</td></tr>
+      <tr><td>스나이퍼</td><td>원거리</td><td class="num">피해 75 (헤드 150) · 0.72발/초 · 탄창 5</td><td>원거리 견제·선제 제압. 헤드샷 즉사 및 몸통 피격 후 권총 연계 구조를 설계했습니다.</td></tr>
+      <tr><td>권총 (보조)</td><td>근거리 마무리</td><td class="num">피해 14 · 초당 5.5발 · 재장전 1.5초</td><td>주무기 탄 소진 시 재장전 대신 즉시 전환해 마무리하는 보조무기입니다.</td></tr>
     </tbody>
   </table></div>
   <h3>사격 세 단계</h3>
   <div class="tblw"><table class="tbl">
     <thead><tr><th>단계</th><th>조작</th><th>탄 퍼짐</th><th>이동 속도</th></tr></thead>
     <tbody>
-      <tr><td>지향 사격</td><td>그냥 쏘기</td><td class="num">1.6 ~ 3.6°</td><td class="num">100%</td></tr>
-      <tr><td>견착 사격</td><td>우클릭 누르고 있기</td><td class="num">지향 사격의 0.3배</td><td class="num">70%</td></tr>
-      <tr><td>정조준</td><td>우클릭 한 번</td><td class="num">지향 사격의 0.075배</td><td class="num">40%</td></tr>
+      <tr><td>지향 사격</td><td>좌클릭</td><td class="num">1.6 ~ 3.6°</td><td class="num">100%</td></tr>
+      <tr><td>견착 사격</td><td>우클릭 유지</td><td class="num">지향 사격의 0.3배</td><td class="num">70%</td></tr>
+      <tr><td>정조준</td><td>우클릭 클릭</td><td class="num">지향 사격의 0.075배</td><td class="num">40%</td></tr>
     </tbody>
   </table></div>
-  <p class="note">처음에는 우클릭 조준이 그냥 쏘는 것과 거의 차이가 없어 쓸 이유가 없었습니다. 그래서 단계마다 정확도와 기동성을 맞바꾸게 해, 조준이 선택이 되도록 바꿨습니다.</p>
+  <p class="note">단계마다 정확도와 기동성을 맞바꾸도록 설계해, 교전 거리와 엄폐 상황에 따라 사격 자세를 선택하게 했습니다.</p>
   <div class="gal"><figure><img src="cam-ads.webp" alt="소총 정조준"><figcaption>소총 · 정조준</figcaption></figure><figure><img src="cam-ads-lean.webp" alt="정조준 상태에서 왼쪽으로 기울인 화면"><figcaption>조준경 + Q 기울이기</figcaption></figure><figure><img src="cam-ots.webp" alt="견착 사격 시점"><figcaption>견착 사격</figcaption></figure></div>
   <h3>무기 3D 모델</h3>
   <div class="guns"><figure><img src="gun-rifle.webp" alt="소총 3D 모델"><figcaption>소총</figcaption></figure><figure><img src="gun-shotgun.webp" alt="샷건 3D 모델"><figcaption>샷건</figcaption></figure><figure><img src="gun-sniper.webp" alt="스나이퍼 3D 모델"><figcaption>스나이퍼</figcaption></figure><figure><img src="gun-pistol.webp" alt="권총 3D 모델"><figcaption>권총</figcaption></figure></div>
@@ -444,11 +444,11 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
 <section class="chapter" id="spell"><div class="wrap">
   <div class="ch-head"><span class="no">CHAPTER IV</span><h2>마법 시스템</h2><div class="orn"></div><p>중심은 총이고, 마법은 한 번의 싸움을 뒤집을 카드 한 장입니다. 세 가지 중 하나만 들고 나갑니다.</p></div>
   <div class="tblw"><table class="tbl">
-    <thead><tr><th>마법</th><th>재사용</th><th>효과</th><th>쓰는 때</th></tr></thead>
+    <thead><tr><th>마법</th><th>재사용</th><th>효과</th><th>활용 상황</th></tr></thead>
     <tbody>
-      <tr><td>점멸 (기본)</td><td class="num">5초</td><td>이동 방향으로 순간이동. 벽은 통과하지 못함</td><td>위험에서 빠지거나 거리를 좁힐 때</td></tr>
-      <tr><td>힐</td><td class="num">12초</td><td>즉시 20, 이어서 3초간 30 회복</td><td>교전 사이 짧은 틈에 다시 싸울 준비</td></tr>
-      <tr><td>쉴드</td><td class="num">12초</td><td>4.5초 동안 피해 90 흡수</td><td>제단 의식처럼 몸을 드러내야 할 때</td></tr>
+      <tr><td>점멸 (기본)</td><td class="num">5초</td><td>이동 방향으로 6m 순간이동 (벽 관통 불가)</td><td>위험 회피 · 근거리 돌파 · 각도 전환</td></tr>
+      <tr><td>힐</td><td class="num">12초</td><td>즉시 +30, 이어서 2.5초간 +25 회복</td><td>교전 직후 정비 · 지속전 유지</td></tr>
+      <tr><td>쉴드</td><td class="num">12초</td><td>3.5초 동안 피해 45 흡수</td><td>제단 점령 의식 · 정면 교전 선진입</td></tr>
     </tbody>
   </table></div>
   <p class="note">이펙트는 모두 캐릭터 윤곽 바깥이나 발밑에 두었습니다. 대전에서는 상대가 무엇을 하는지가 먼저 보여야 하기 때문입니다. 점멸을 기본으로 장착해 두어 처음 하는 사람도 바로 쓸 수 있게 했습니다.</p>
@@ -467,17 +467,17 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
   <div class="ch-head"><span class="no">CHAPTER V</span><h2>점령 모드 · 제단 쟁탈전</h2><div class="orn"></div><p>점령을 '서 있기'가 아니라 '의식'으로 만들었습니다. 한 명이 의식하는 동안 나머지가 지켜야 하므로, 역할이 자연스럽게 나뉩니다.</p></div>
   <div class="two">
     <ul class="rules">
-      <li><b>의식</b>제단 3m 안에서 F를 3초. 움직이거나 쏘면 취소되지만, 맞는 것으로는 끊기지 않습니다. 맞을 때마다 끊기면 다인원 대전에서는 점령 자체가 불가능해지기 때문입니다.</li>
-      <li><b>점수</b>처치 1점, 점령 중 3초마다 1점. 처치보다 점령에 무게를 둬 싸움이 제단 주변에서 벌어지게 했습니다.</li>
-      <li><b>버린 안</b>제단 안에 서 있기만 하면 점수를 주는 방식은, 제단에 붙어 있어야만 점수가 나서 주변을 지키는 플레이가 사라져 버렸습니다.</li>
-      <li><b>제단</b>맵 중앙의 큰 크리스탈. 어디서나 보이는 기준점이자, 선 자세로도 몸을 숨길 수 있는 엄폐물입니다.</li>
+      <li><b>의식</b>제단 3m 안에서 F를 3초 유지해 점령합니다. 이동·사격 시 취소되지만 피격으로는 끊기지 않아, 아군 엄호·쉴드 마법과 연계한 팀 플레이가 성립합니다.</li>
+      <li><b>점수</b>처치 1점, 제단 소유 시 3초마다 1점. 교전이 자연스럽게 제단 중심으로 모이도록 점령 비중을 높였습니다.</li>
+      <li><b>점령 보급</b>제단을 점령하면 아군 전원의 주무기 예비 탄약이 1탄창(최대 상한 내) 보급되어 점령 동기를 강화했습니다.</li>
+      <li><b>제단</b>맵 중앙의 대형 크리스탈. 전장 어디서나 보이는 기준점이자, 선 자세로도 몸을 숨길 수 있는 엄폐물입니다.</li>
     </ul>
     <div class="gal g2" style="margin-top:0"><figure><img src="village-plaza-final.webp" alt="5:5 마녀 마을 중앙 제단"><figcaption>5:5 마녀 마을 · 광장 제단</figcaption></figure><figure><img src="altar-forest.webp" alt="3:3 숲 협곡 중앙 제단"><figcaption>3:3 숲 협곡 · 협곡 제단</figcaption></figure></div>
   </div>
   <details class="flow"><summary>점령 플로우</summary><div class="fl">
-    <div class="fr"><div class="fn"><b>제단 3m 진입</b></div><div class="fa">→</div><div class="fn"><b>F 3초 의식</b>자동으로 앉음</div><div class="fa">→</div><div class="fn"><b>점령 완료</b>제단이 팀 색으로</div><div class="fa">→</div><div class="fn"><b>3초마다 1점</b></div></div>
+    <div class="fr"><div class="fn"><b>제단 3m 진입</b></div><div class="fa">→</div><div class="fn"><b>F 3초 의식</b>자동으로 앉음</div><div class="fa">→</div><div class="fn"><b>점령 완료</b>팀 색 전환 · 탄창 보급</div><div class="fa">→</div><div class="fn"><b>3초마다 1점</b></div></div>
     <div class="fd">↓</div>
-    <div class="fbr"><div class="fn alt"><b>움직임 · 사격 · 이탈</b>의식 취소</div><div class="fn alt"><b>두 팀이 함께 있음</b>점수 정지</div><div class="fn"><b>100점 또는 5분</b>경기 종료, 동점이면 제단 소유 팀 승리</div></div>
+    <div class="fbr"><div class="fn alt"><b>움직임 · 사격 · 이탈</b>의식 취소</div><div class="fn alt"><b>두 팀이 함께 있음</b>점수 정지</div><div class="fn"><b>목표 점수 또는 5분</b>3:3 100점 · 5:5 150점, 동점 시 제단 소유 팀 승리</div></div>
   </div></details>
 </div></section>
 
@@ -492,17 +492,17 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
     </tbody>
   </table></div>
   <ul class="rules" style="margin-top:24px">
-    <li><b>엄폐</b>엄폐물 뒤에 앉아 있다가 모서리로 몸을 기울여 쏘고, 재장전할 때는 가까운 엄폐물로 들어갑니다.</li>
-    <li><b>소리</b>총소리가 나면 그쪽을 보고, 적이 보이지 않으면 조심스럽게 다가갑니다.</li>
-    <li><b>길 고르기</b>최근에 지나간 길은 피하고 다른 갈래로 돌아갑니다.</li>
-    <li><b>플레이어와 같은 조건</b>봇도 마법 세 가지를 쓰고, 가까운 거리에서 탄이 떨어지면 권총으로 바꾸며, 먼 적은 정조준으로 쏩니다.</li>
+    <li><b>엄폐 · 기울이기</b>엄폐물 뒤에서 Q/E로 몸을 기울여 사격하고, 재장전 시 가까운 엄폐물로 대피합니다.</li>
+    <li><b>우회 동선 · 변수 창출</b>예배당 고지대·수로 하부·수로 위 통로 등 우회로를 무기 구분 없이 분산 활용해 매 웨이브마다 다른 교전 양상을 만듭니다.</li>
+    <li><b>위협 우선도 · 협동</b>고지대나 조준 중인 스나이퍼를 발견하면 주변 아군에게 경보를 공유해 일제 정조준 사격으로 견제합니다.</li>
+    <li><b>실시간 난이도 보정(DDA)</b>경기 중 K/D와 점수 차를 감지해 AI 반응·정확도를 부드럽게 조절, 플레이어 실력에 맞는 팽팽한 접전을 유도합니다.</li>
   </ul>
   <details class="flow"><summary>봇 판단 플로우</summary><div class="fl">
-    <div class="fr"><div class="fn"><b>감지</b>시야 · 총소리 · 피격 · 팀 정보</div><div class="fa">→</div><div class="fn"><b>판단</b>점령 · 교전 · 엄폐 · 후퇴 중 선택 (성격이 가중치를 바꿈)</div></div>
+    <div class="fr"><div class="fn"><b>감지</b>시야 · 총소리 · 피격 · 팀 경보</div><div class="fa">→</div><div class="fn"><b>판단</b>점령 · 교전 · 엄폐 · 후퇴 · 압박 중 선택</div></div>
     <div class="fd">↓</div>
-    <div class="fbr"><div class="fn"><b>이동</b>길찾기, 최근 지난 길 피하기</div><div class="fn"><b>기울이기 · 마법</b>모서리 사격, 점멸 · 힐 · 쉴드</div><div class="fn"><b>조준 · 반응</b>거리별 명중, 반응 지연</div></div>
+    <div class="fbr"><div class="fn"><b>우회 이동</b>다단 웨이포인트 · 팀원 중복 분산</div><div class="fn"><b>전술 행동</b>모서리 기울이기 · 점멸 · 힐 · 쉴드</div><div class="fn"><b>조준 · 보정</b>거리별 정조준 · DDA 실시간 보정</div></div>
     <div class="fd">↓</div>
-    <div class="fr"><div class="fn"><b>탄이 빔</b></div><div class="fa">→</div><div class="fn alt"><b>적이 가까움</b>권총 전환</div><div class="fa">/</div><div class="fn alt"><b>안전함</b>미리 재장전</div></div>
+    <div class="fr"><div class="fn"><b>탄창 소진</b></div><div class="fa">→</div><div class="fn alt"><b>근거리 교전</b>권총 즉시 전환</div><div class="fa">/</div><div class="fn alt"><b>비전투</b>엄폐 후 재장전</div></div>
   </div></details>
 </div></section>
 
@@ -528,12 +528,12 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
     <thead><tr><th>단계</th><th>무기</th><th>마법</th></tr></thead>
     <tbody>
       <tr><td>1. 역할 정하기</td><td>무기마다 이겨야 하는 거리와 져야 하는 거리를 정합니다. 샷건은 근거리, 소총은 중거리, 스나이퍼는 원거리.</td><td>마법마다 쓰는 때를 정합니다. 점멸은 거리 조절, 힐은 교전 사이, 쉴드는 몸을 드러내야 할 때.</td></tr>
-      <tr><td>2. 계산하기</td><td>피해 · 연사 · 퍼짐으로 거리별 처치 시간을 계산해, 각 무기가 자기 담당 거리에서 가장 빠른지 확인합니다.</td><td>회복량과 흡수량을 무기 피해와 같은 단위로 놓고 봅니다. 예를 들어 쉴드 90은 스나이퍼 한 발(100)을 버텨 내도록 맞췄습니다.</td></tr>
-      <tr><td>3. 봇 대전으로 검증</td><td>무기를 고정한 봇 대전을 반복해 무기별 승률, 처치 · 사망 비율, 거리별 처치 분포를 기록합니다.</td><td>마법별 사용 횟수, 사용 후 살아남은 비율, 사용 직후 교전 승률을 기록합니다.</td></tr>
-      <tr><td>4. 조정 원칙</td><td colspan="2">한 번에 수치 하나만 바꾸고, 맵 이벤트는 끈 상태에서 먼저 측정합니다. 특정 무기나 마법의 선택률 · 승률이 다른 것보다 눈에 띄게 높을 때만 손댑니다.</td></tr>
+      <tr><td>2. 계산하기</td><td>피해 · 연사 · 퍼짐으로 거리별 처치 시간(TTK)을 계산해, 각 무기가 담당 거리에서 가장 유리한지 검증합니다.</td><td>회복량과 흡수량을 무기 피해와 같은 단위로 비교합니다. 쉴드 45는 교전·점령 중 집중 사격을 1회 버티고 대응할 여유를 주도록 설계했습니다.</td></tr>
+      <tr><td>3. 봇 대전으로 검증</td><td>봇 자동 대전을 반복해 무기별 승률, 처치 · 사망 비율, 거리별 처치 분포를 기록합니다.</td><td>마법별 사용 횟수, 사용 후 생존율, 직후 교전 승률을 기록합니다.</td></tr>
+      <tr><td>4. 조정 원칙</td><td colspan="2">한 번에 수치 하나만 변경하고, 맵 이벤트는 끈 상태에서 먼저 측정합니다. 특정 무기나 마법의 승률이 편중될 때만 조정합니다.</td></tr>
     </tbody>
   </table></div>
-  <h3>지금까지 해 본 검증</h3>
+  <h3>고지대 밸런스 검증</h3>
   <div class="tblw"><table class="tbl">
     <thead><tr><th>고지대 높이 보너스</th><th>고지대 처치 비율</th><th>평균 점령 횟수</th></tr></thead>
     <tbody><tr><td>없음</td><td class="num">45.9%</td><td class="num">2.7회</td></tr><tr><td>15</td><td class="num">78.3%</td><td class="num">1.0회</td></tr><tr><td>30</td><td class="num">74.9%</td><td class="num">1.3회</td></tr></tbody>
