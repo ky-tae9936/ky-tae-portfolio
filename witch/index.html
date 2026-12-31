@@ -236,7 +236,7 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
     <div><dt>봇 자동 대전 기록</dt><dd>40경기 이상</dd></div>
   </dl>
   <div class="split">
-    <div><h4>기획 · 김경태</h4><ul><li>레벨 구조와 규격, 전투 규칙과 수치 기준 직접 설계</li><li>기획 쟁점 검토 · 결정, 작업 지시서 확인 및 직접 플레이 검수</li><li>Tripo 등 AI 생성 도구로 무기 · 캐릭터 · 제단 · 마을 건물 3D 에셋 제작</li></ul></div>
+    <div><h4>기획 · 김경태</h4><ul><li>레벨 구조와 규격, 전투 규칙과 수치 기준 직접 설계</li><li>기획 쟁점 검토 · 결정, 작업 지시서 확인 및 직접 플레이 검수</li><li>Tripo로 무기 · 캐릭터 · 제단 3D 모델 생성 (마을 건물은 AI 코드 제작)</li></ul></div>
     <div><h4>구현 · 보조 · AI 도구</h4><ul><li>Claude : 기획 정리, 작업 지시서 작성, UI 시안 프롬프트 작성</li><li>Gemini : UI 시안 · 건물 콘셉트 시트 이미지 생성</li><li>Antigravity · Claude : Godot 구현, 헤드리스 검증, 봇 자동 대전 분석</li></ul></div>
   </div>
   <div id="video" style="margin-top:44px"><figure><video src="gameplay.mp4" controls playsinline preload="metadata" poster="hero.webp" style="width:100%;border-radius:6px;border:1px solid var(--line2);display:block;background:#0b090e"></video><figcaption>실제 5v5 플레이 하이라이트 (1분 53초) · 로비 · 무기·마법 세팅 · 라이플/샷건/스나이퍼/권총 교전 · 맵 이벤트 · 승리</figcaption></figure></div>
@@ -556,7 +556,7 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
 <div class="docs"><div class="doc"><b>작업 일지</b>27 봇 행동 보완 : 기울이기 · 재장전 때 엄폐 · 총소리 반응
 문법·헤드리스 검증 통과 후 직접 플레이 검수</div><div class="doc"><b>승인 목록</b>[결정] 공통 엄폐 높이
 앉기 1.3m · 서기 2.0m · 고지대 3.0m</div></div></li>
-    <li data-n="4"><h4>시안 · 에셋 제작 · Gemini · Tripo</h4><p class="note">UI 시안과 마녀 마을 건물 콘셉트 시트는 프롬프트를 설계해 Gemini로 생성했고, 무기·캐릭터·제단 및 마을 건물 3D 모델 역시 AI 3D 생성 도구(Tripo 등)로 제작해 적용했습니다.</p></li>
+    <li data-n="4"><h4>시안 · 에셋 제작 · Gemini · Tripo · AI</h4><p class="note">UI 시안과 건물 콘셉트 시트는 Gemini로 생성했고, 무기·캐릭터·제단 3D 모델은 Tripo로, 마녀 마을 건물은 AI가 직접 제작해 적용했습니다.</p></li>
     <li data-n="5"><h4>자동 검증 · 직접 플레이 검수</h4><p class="note">기능마다 헤드리스 문법 검증(`--check-only`)으로 에러를 확인하고, 밸런스는 봇 자동 대전 기록으로 점검합니다. 마지막으로 직접 플레이하며 손맛과 레벨 흐름을 최종 검수·수정합니다.</p></li>
   </ol>
 </div></section>
