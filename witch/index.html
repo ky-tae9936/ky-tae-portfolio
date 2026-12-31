@@ -180,9 +180,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 dialog.lb{border:0;padding:0;background:transparent;max-width:94vw;max-height:92vh}
 dialog.lb::backdrop{background:rgba(0,0,0,.88)}
 dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
-.lvl-compare{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
-.lvl-col{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:10px;padding:24px}
+.lvl-compare{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+.lvl-col{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column}
 .lvl-col>h3{margin-top:0}
+.lvl-col .car .sl img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.lvl-col .ba-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lvl-col .ba-pair figure{margin:0}
+.lvl-col .ba-pair img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.lvl-col .gal img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.lvl-col .tblw{margin-top:auto;padding-top:18px}
 .lvl-col .tbl{font-size:14px}
 .lvl-col .tbl th,.lvl-col .tbl td{padding:9px 10px}
 @media(max-width:960px){.lvl-compare{grid-template-columns:1fr}}
@@ -329,19 +335,19 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
         </div>
         <button class="cb prev" aria-label="이전 그림">‹</button><button class="cb next" aria-label="다음 그림">›</button>
       </div>
-      <div class="gal g2"><figure><img src="arena-day.webp" alt="숲 협곡 아레나 전경 낮"><figcaption>아레나 전경 · 낮</figcaption></figure><figure><img src="arena-moon.webp" alt="숲 협곡 아레나 전경 만월"><figcaption>아레나 전경 · 만월</figcaption></figure></div>
-      <ul class="rules" style="margin-top:22px">
+      <div class="gal g2" style="margin-top:16px"><figure><img src="arena-day.webp" alt="숲 협곡 아레나 전경 낮"><figcaption>전경 · 낮</figcaption></figure><figure><img src="arena-moon.webp" alt="숲 협곡 아레나 전경 만월"><figcaption>전경 · 만월 이벤트</figcaption></figure></div>
+      <ul class="rules" style="margin-top:20px">
         <li><b>갈래 길</b>스폰 출구에서 위 · 가운데 · 아래로 길이 나뉘고 다시 갈라져 한 길이 막혀도 우회 가능.</li>
         <li><b>180도 회전 대칭</b>우측 어깨 카메라 시야 편향을 없애기 위해 점대칭으로 설계.</li>
         <li><b>고저차 · 낭떠러지</b>바닥·고지대(3m)·탑으로 층을 나누고, 외곽은 낭떠러지로 긴장감 부여.</li>
       </ul>
-      <div class="tblw" style="margin-top:18px"><table class="tbl">
-        <thead><tr><th>규격</th><th>수치</th><th>정한 방법</th></tr></thead>
+      <div class="tblw"><table class="tbl">
+        <thead><tr><th>규격</th><th>수치</th><th>기준</th></tr></thead>
         <tbody>
-          <tr><td>낮은 엄폐물</td><td class="num">1.0m</td><td>앉은 캐릭터 가림 · 점프로 넘기 가능</td></tr>
-          <tr><td>높은 엄폐물</td><td class="num">2.0m</td><td>선 캐릭터 완전 엄폐</td></tr>
-          <tr><td>고지대</td><td class="num">3.0m</td><td>2단 점프 불가 · 계단으로만 진입</td></tr>
-          <tr><td>맵 크기</td><td class="num">80 × 45m</td><td>스폰→제단 10초 기준 역산 (실측 10.1~11.1초)</td></tr>
+          <tr><td>앉기 엄폐물</td><td class="num">1.3m</td><td>앉은 캐릭터 모자 끝(1.12m) 완전 엄폐 (공통 기준)</td></tr>
+          <tr><td>서기 엄폐물</td><td class="num">2.0m</td><td>선 캐릭터 완전 엄폐 (공통 기준)</td></tr>
+          <tr><td>고저차</td><td class="num">0 ~ 3.0m</td><td>바닥 0m · 고지대 3.0m (2단 점프 불가, 계단 진입)</td></tr>
+          <tr><td>맵 크기</td><td class="num">80 × 45m</td><td>스폰→제단 최단 10.1~11.1초 (팀 경로 차 0.3m)</td></tr>
         </tbody>
       </table></div>
     </div>
@@ -349,29 +355,28 @@ dialog.lb img{max-width:94vw;max-height:92vh;border-radius:6px}
     <div class="lvl-col">
       <h3>5:5 마녀 마을</h3>
       <p class="note" style="margin:0 0 14px">절벽 위 중세 마녀 마을. 5대5 인원에 맞춰 예배당·수로·2층 다리까지 입체 동선을 확장했습니다.</p>
-      <div class="car dark">
+      <figure style="margin:8px 0 0"><img src="village-plan.webp" alt="5:5 마녀 마을 평면도" style="aspect-ratio:16/9;object-fit:cover"><figcaption>평면도 · 이름 옆 숫자는 바닥 높이(-1m~3.5m)</figcaption></figure>
+      <div class="car dark" style="margin-top:16px">
         <div class="slides">
-          <figure class="sl on"><img src="village-plan.webp" alt="5:5 마녀 마을 평면도"><figcaption>1 / 5 · 평면도 · 이름 옆 숫자는 바닥 높이(-1m~3.5m)</figcaption></figure>
-          <figure class="sl"><img src="village-over-dummy.webp" alt="마을 전경 더미맵"><figcaption>2 / 5 · 더미맵 · 마을 전경</figcaption></figure>
-          <figure class="sl"><img src="village-plaza-dummy.webp" alt="제단 광장 더미맵"><figcaption>3 / 5 · 더미맵 · 제단 광장</figcaption></figure>
-          <figure class="sl"><img src="village-mill-dummy.webp" alt="방앗간 물길 더미맵"><figcaption>4 / 5 · 더미맵 · 방앗간 물길</figcaption></figure>
-          <figure class="sl"><img src="village-grave-dummy.webp" alt="묘지에서 본 여관 더미맵"><figcaption>5 / 5 · 더미맵 · 묘지에서 본 여관</figcaption></figure>
+          <div class="sl on"><div class="ba-pair"><figure><img src="village-over-dummy.webp" alt="마을 전경 더미맵"><figcaption>1 / 4 · 전 (더미맵 · 마을 전경)</figcaption></figure><figure><img src="village-over-final.webp" alt="마을 전경 완성"><figcaption>후 (완성 · 마을 전경)</figcaption></figure></div></div>
+          <div class="sl"><div class="ba-pair"><figure><img src="village-plaza-dummy.webp" alt="제단 광장 더미맵"><figcaption>2 / 4 · 전 (더미맵 · 제단 광장)</figcaption></figure><figure><img src="village-plaza-final.webp" alt="제단 광장 완성"><figcaption>후 (완성 · 제단 광장)</figcaption></figure></div></div>
+          <div class="sl"><div class="ba-pair"><figure><img src="village-mill-dummy.webp" alt="방앗간 물길 더미맵"><figcaption>3 / 4 · 전 (더미맵 · 방앗간 물길)</figcaption></figure><figure><img src="village-mill-final.webp" alt="방앗간 물길 완성"><figcaption>후 (완성 · 방앗간 물길)</figcaption></figure></div></div>
+          <div class="sl"><div class="ba-pair"><figure><img src="village-grave-dummy.webp" alt="묘지·여관 더미맵"><figcaption>4 / 4 · 전 (더미맵 · 묘지·여관)</figcaption></figure><figure><img src="village-grave-final.webp" alt="묘지·여관 완성"><figcaption>후 (완성 · 묘지·여관)</figcaption></figure></div></div>
         </div>
-        <button class="cb prev" aria-label="이전 그림">‹</button><button class="cb next" aria-label="다음 그림">›</button>
+        <button class="cb prev" aria-label="이전 전·후 비교">‹</button><button class="cb next" aria-label="다음 전·후 비교">›</button>
       </div>
-      <div class="gal g2"><figure><img src="village-over-final.webp" alt="마을 전경 완성"><figcaption>완성 · 마을 전경</figcaption></figure><figure><img src="village-plaza-final.webp" alt="제단 광장 완성"><figcaption>완성 · 제단 광장</figcaption></figure><figure><img src="village-mill-final.webp" alt="방앗간 물길 완성"><figcaption>완성 · 방앗간 물길</figcaption></figure><figure><img src="village-grave-final.webp" alt="묘지에서 본 여관 완성"><figcaption>완성 · 묘지·여관</figcaption></figure></div>
-      <ul class="rules" style="margin-top:22px">
+      <ul class="rules" style="margin-top:20px">
         <li><b>세 갈래 길</b>정문 9.5초, 물길 12.1초, 예배당 14.8초(제단을 내려다보는 3.5m 발코니).</li>
-        <li><b>입체 교차 동선</b>성벽길 아래 수로, 정문 위 2층 다리 등 상·하층이 겹치는 구조.</li>
+        <li><b>입체 교차 동선</b>성벽길 아래 수로, 정문 위 2층 다리(6.15m) 등 상·하층이 겹치는 구조.</li>
         <li><b>시야 끊기 · 좌우 대칭</b>우물·여관 탁자·가마솥으로 직선 저격선을 끊고 숲/바다 절벽 기준 좌우 대칭.</li>
       </ul>
-      <div class="tblw" style="margin-top:18px"><table class="tbl">
+      <div class="tblw"><table class="tbl">
         <thead><tr><th>규격</th><th>수치</th><th>기준</th></tr></thead>
         <tbody>
-          <tr><td>앉기 엄폐물</td><td class="num">1.3m</td><td>앉은 캐릭터 모자 끝(1.12m)까지 완전 엄폐</td></tr>
-          <tr><td>바닥 높이</td><td class="num">-1 ~ 3.5m</td><td>물길 -1m · 광장 0m · 정문 2.5m · 예배당 3.5m</td></tr>
-          <tr><td>2층 다리</td><td class="num">6.15m</td><td>정문 바닥에서 3.65m 위 통과 가능</td></tr>
-          <tr><td>맵 크기</td><td class="num">133 × 58m</td><td>최단 9.5초 (팀 간 경로 차이 0.1m)</td></tr>
+          <tr><td>앉기 엄폐물</td><td class="num">1.3m</td><td>앉은 캐릭터 모자 끝(1.12m) 완전 엄폐 (공통 기준)</td></tr>
+          <tr><td>서기 엄폐물</td><td class="num">2.0m</td><td>선 캐릭터 완전 엄폐 (공통 기준)</td></tr>
+          <tr><td>고저차</td><td class="num">-1 ~ 3.5m</td><td>물길 -1m · 광장 0m · 정문 2.5m · 예배당 3.5m</td></tr>
+          <tr><td>맵 크기</td><td class="num">133 × 58m</td><td>스폰→제단 최단 9.5초 (팀 경로 차 0.1m)</td></tr>
         </tbody>
       </table></div>
     </div>
